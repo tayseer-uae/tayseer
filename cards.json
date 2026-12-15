@@ -1,0 +1,27 @@
+{
+  "about": "Tayseer place cards. Add a new card by pasting it into the cards list. Cards marked sample are examples, not real checks.",
+  "cards": [
+    {
+      "id": "sample-1",
+      "sample": true,
+      "name": "Sample card",
+      "area": "liwa",
+      "type": "festival",
+      "role": "vol",
+      "date": "2026-12-13T14:10:00Z",
+      "ans": {
+        "steps": "p",
+        "parking": "y",
+        "toilet": "y",
+        "family": "y",
+        "shade": "y",
+        "priority": "n",
+        "calm": "n",
+        "crowd": "n",
+        "quiet": "y",
+        "signs": "p"
+      },
+      "note": "Quieter before 4 pm."
+    }
+  ]
+}

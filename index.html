@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tayseer | تيسير</title>
+<meta name="description" content="Tayseer: know before you go. Simple access cards for places in Al Dhafra, for people with visible and hidden disabilities, families and older adults.">
+<meta name="theme-color" content="#2f5d50">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tayseer">
+<style>
+:root { --top:#2f5d50; --brand:#2f5d50; --brand-ink:#2f5d50; --soft:#e6f2ee; --bg:#faf7f0; --ink:#14213d; --muted:#495057; --line:#ced4da; --card:#fff; --cardline:#e9ecef;
+  --good-bg:#d3f9d8; --good:#1b5e20; --good-b:#2b8a3e; --mid-bg:#fff3bf; --mid:#6b4e00; --mid-b:#c08a00; --bad-bg:#fde2e1; --bad:#8a1c1c; --bad-b:#c92a2a; --unk-bg:#f1f3f5; --unk:#495057; --unk-b:#868e96; }
+html { font: -apple-system-body; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: inherit; font-size: 1rem; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.45; }
+body.dark { --top:#24493e; --brand:#3f7a68; --brand-ink:#8fd3b8; --soft:#1f3a32; --bg:#111614; --ink:#eef2f0; --muted:#b9c4bf; --line:#46524d; --card:#1c2320; --cardline:#2c3632; --unk-bg:#2a302d; --unk:#dfe5e2; --unk-b:#868e96; }
+body.hc { --top:#0f2e25; --brand:#0f2e25; --brand-ink:#0f2e25; --soft:#fff; --bg:#fff; --ink:#000; --muted:#000; --line:#000; --card:#fff; --cardline:#000; --good:#000; --mid:#000; --bad:#000; --unk:#000; --good-bg:#fff; --mid-bg:#fff; --bad-bg:#fff; --unk-bg:#fff; --good-b:#000; --mid-b:#000; --bad-b:#000; --unk-b:#000; }
+body.hc .place, body.hc .tile, body.hc .row, body.hc .card, body.hc .setting { border: 3px solid #000 !important; }
+.top { background: var(--top); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: .6rem; position: sticky; top: 0; z-index: 2; }
+.brand { flex: 1; min-width: 0; }
+.name { font-size: 20px; font-weight: 800; white-space: nowrap; line-height: 1.3; }
+.name span { font-weight: 600; margin-inline-start: 6px; }
+.tag { font-size: 14px; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tools { display: flex; gap: 6px; flex: none; }
+body.big .top { position: static; }
+.tools button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; font-family: inherit; }
+main { flex: 1; width: 100%; max-width: 34rem; margin: 0 auto; padding: 1rem; display: flex; flex-direction: column; gap: .8rem; outline: none; }
+h2 { font-size: 1.45rem; line-height: 1.25; outline: none; }
+h3 { font-size: .85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: .2rem; }
+p { font-size: 1rem; color: var(--muted); }
+.lbl { font-weight: 700; color: var(--ink); }
+.progress { height: .65rem; background: #dee2e6; border-radius: .4rem; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--brand); }
+.btn { display: block; width: 100%; min-height: 3.2rem; padding: .85rem 1rem; border-radius: .9rem; font-size: 1.1rem; font-weight: 800; border: 2px solid var(--brand); background: var(--brand); color: #fff; cursor: pointer; text-align: center; font-family: inherit; text-decoration: none; }
+.btn.ghost { background: var(--card); color: var(--brand-ink); border-color: var(--brand-ink); }
+.btn.small { min-height: 2.9rem; font-size: 1rem; padding: .6rem; }
+.btn:focus-visible, .tile:focus-visible, .chip:focus-visible, .place:focus-visible, .ans button:focus-visible, .tools button:focus-visible, .link:focus-visible, .backbtn:focus-visible, input:focus-visible, textarea:focus-visible { outline: 4px solid #f59f00; outline-offset: 2px; }
+.backbtn { align-self: flex-start; background: none; border: none; color: var(--brand-ink); font-size: 1rem; font-weight: 800; min-height: 2.75rem; padding: 0 .2rem; cursor: pointer; font-family: inherit; }
+.bottom { margin-top: auto; display: flex; flex-direction: column; gap: .6rem; padding-top: .6rem; }
+.row2 { display: flex; gap: .6rem; } .row2 > * { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip { min-height: 2.75rem; padding: .4rem .9rem; border-radius: 1.4rem; border: 2px solid var(--line); background: var(--card); font-weight: 700; font-size: .95rem; cursor: pointer; color: var(--ink); font-family: inherit; }
+.chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.search { width: 100%; font-size: 1.05rem; padding: .7rem .9rem; border: 2px solid var(--line); border-radius: .8rem; background: var(--card); color: var(--ink); font-family: inherit; }
+.place { width: 100%; text-align: start; background: var(--card); border-radius: .9rem; padding: .8rem; display: flex; flex-direction: column; gap: .4rem; border: 1px solid var(--cardline); cursor: pointer; font-family: inherit; color: var(--ink); }
+.place b { font-size: 1.05rem; }
+.meta { font-size: .82rem; color: var(--muted); }
+.pills { display: flex; gap: .35rem; flex-wrap: wrap; }
+.pill { font-size: .82rem; font-weight: 800; padding: .25rem .5rem; border-radius: .5rem; border: 2px solid; white-space: nowrap; }
+.y { background: var(--good-bg); color: var(--good); border-color: var(--good-b); }
+.p { background: var(--mid-bg); color: var(--mid); border-color: var(--mid-b); }
+.n { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-b); }
+.u { background: var(--unk-bg); color: var(--unk); border-color: var(--unk-b); }
+.sample { background: #e7f5ff; color: #1864ab; border-color: #1864ab; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.tile { background: var(--card); border: 2px solid var(--line); border-radius: .9rem; padding: .7rem; font-size: .92rem; font-weight: 700; display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; min-height: 5rem; cursor: pointer; text-align: start; color: var(--ink); font-family: inherit; }
+.tile .ic { font-size: 1.5rem; }
+.tile[aria-pressed="true"] { border-color: var(--brand); background: var(--soft); box-shadow: inset 0 0 0 2px var(--brand); }
+.tile .picked { font-size: .75rem; color: var(--brand-ink); }
+.qic { font-size: 3.6rem; text-align: center; }
+.ans { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.ans button { min-height: 4rem; border-radius: .9rem; font-size: 1.15rem; font-weight: 800; border: 2px solid; cursor: pointer; font-family: inherit; }
+.ans button[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--brand-ink); }
+.row { display: flex; align-items: center; gap: .6rem; background: var(--card); border-radius: .8rem; padding: .6rem .7rem; font-size: .95rem; border: 2px solid transparent; }
+.row .ic { font-size: 1.3rem; width: 1.8rem; text-align: center; flex: none; }
+.row .txt { flex: 1 1 8rem; font-weight: 700; min-width: 0; }
+.row { flex-wrap: wrap; } .row .pill { white-space: normal; }
+.row.mine-y { border-color: var(--good-b); } .row.mine-p { border-color: var(--mid-b); } .row.mine-n { border-color: var(--bad-b); } .row.mine-u { border-color: var(--unk-b); }
+.card, .setting { background: var(--card); border-radius: .9rem; padding: .9rem; }
+.setting { display: flex; flex-direction: column; gap: .5rem; border: 1px solid var(--cardline); }
+label.f { display: block; font-size: .95rem; font-weight: 700; color: var(--ink); }
+input[type=text], textarea { width: 100%; font-size: 1.1rem; padding: .7rem; border: 2px solid var(--line); border-radius: .6rem; margin-top: .3rem; font-family: inherit; background: #fff; color: #000; }
+.link { background: none; border: none; color: var(--brand-ink); text-decoration: underline; font-size: .95rem; font-weight: 700; min-height: 2.75rem; cursor: pointer; font-family: inherit; text-align: start; }
+.err { color: var(--bad); font-weight: 700; }
+body.dark .err { color: #ffb3b3; }
+.ok { color: var(--good); font-weight: 700; }
+body.dark .ok { color: #9be3ad; }
+.disclaimer { font-size: .85rem; color: var(--muted); border-inline-start: 4px solid var(--line); padding-inline-start: .7rem; }
+.foot { font-size: .8rem; color: var(--muted); text-align: center; padding: .6rem 1rem 1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+body.has-toast main { padding-bottom: 5.5rem; }
+#toast { position: sticky; bottom: 0; margin: 0 auto; width: 100%; max-width: 34rem; padding: 0 1rem 1rem; z-index: 3; }
+#toast .in { background: #14213d; color: #fff; border-radius: .9rem; padding: .7rem .9rem; display: flex; align-items: center; gap: .8rem; font-weight: 700; }
+#toast .in span { flex: 1; }
+#toast button { min-height: 2.75rem; padding: 0 1rem; border-radius: .6rem; border: 2px solid #fff; background: transparent; color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer; font-family: inherit; }
+body.easy main { gap: 1.1rem; }
+body.easy p, body.easy .row, body.easy .meta { font-size: 1.1rem; line-height: 1.7; }
+body.easy .qic { font-size: 5rem; }
+body.easy .row .ic, body.easy .tile .ic { font-size: 2rem; width: 2.4rem; }
+body.easy .tiles { grid-template-columns: 1fr; }
+body.easy .tile { flex-direction: row; align-items: center; gap: .8rem; font-size: 1.1rem; }
+body.easy .hide-easy { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1 class="name">Tayseer <span lang="ar">تيسير</span></h1><div class="tag" id="tag"></div></div>
+  <div class="tools">
+    <button id="bLang" type="button"></button>
+    <button id="bSize" type="button">A+</button>
+    <button id="bSet" type="button"><span aria-hidden="true">⚙</span></button>
+    <button id="bSpeak" type="button"><span aria-hidden="true">🔊</span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="toast" aria-live="polite"></div>
+<footer class="foot" id="foot"></footer>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+const KEY = 'tayseer-v1-';
+function load(k, d) { try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function store(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} }
+
+const NEEDS = ['steps', 'parking', 'toilet', 'family', 'shade', 'priority', 'calm', 'crowd', 'quiet', 'signs'];
+const ICON = { steps: '♿', parking: '🅿️', toilet: '🚻', family: '🍼', shade: '⛱️', priority: '💺', calm: '🔈', crowd: '👥', quiet: '🌿', signs: '🪧' };
+const SHORTCUTS = { preg: ['steps', 'toilet', 'shade', 'priority'], kids: ['steps', 'toilet', 'family', 'shade'], older: ['steps', 'parking', 'toilet', 'shade', 'priority'] };
+const SC_ICON = { preg: '🤰', kids: '👶', older: '🧓' };
+const AREAS = ['liwa', 'mz', 'ruwais', 'mirfa', 'ghayathi', 'delma', 'other'];
+const TYPES = ['park', 'mosque', 'mall', 'beach', 'festival', 'food', 'otherT'];
+const ROLES = ['vol', 'visitor', 'staff', 'family'];
+const SIZES = [1, 1.18, 1.36, 1.6];
+
+const T = {
+en: {
+  tagline: 'Know before you go', langBtn: 'ع', langAria: 'التبديل إلى العربية', sizeAria: 'Make text bigger', setAria: 'Settings', speakAria: 'Read this screen aloud',
+  back: '← Back', next: 'Next', myNeeds: '♡ My needs', myNeedsN: '♡ My needs ({0})', checkPlace: '＋ Check a place', all: 'All',
+  placesTitle: 'Places', noPlaces: 'No places here yet. Be the first to check one.', noMatch: 'No place matches your search.',
+  sumNone: 'Tap "My needs" to see what matters to you first.', bestFirst: 'Best match for your needs is shown first.', searchLbl: 'Search places', searchPh: 'Search by name',
+  checked: 'checked {0}', today: 'today', yesterday: 'yesterday', daysAgo: '{0} days ago', old: 'May be out of date',
+  sampleTag: 'Sample', sampleNote: 'This is a sample card to show how Tayseer works. It is not a real check.',
+  needsTitle: 'What matters to you?', needsSub: 'Pick any. This stays on your phone. No one asks why.', done: 'Done', picked: '✓ Picked',
+  scTitle: 'Shortcuts (optional)', scSub: 'One tap picks the usual needs. You can still change them.', sc_preg: 'Pregnant', sc_kids: 'With young kids', sc_older: 'Older adult',
+  n_steps: 'Easy for wheelchairs and strollers', n_parking: 'Parking close by', n_toilet: 'Accessible toilet', n_family: 'Baby changing or family room', n_priority: 'Priority seats or queue', n_shade: 'Shade and places to rest', n_calm: 'Calm sound and light', n_crowd: 'Not too crowded', n_quiet: 'A quiet spot for a break', n_signs: 'Clear signs and exits',
+  q_steps: 'Can you get in without steps or soft sand?', h_steps: 'A ramp or a flat, firm path from the parking to the entrance. Good for wheelchairs and strollers.',
+  q_parking: 'Is there accessible parking close by?', h_parking: 'Parking for People of Determination near the entrance.',
+  q_toilet: 'Is there an accessible toilet?', h_toilet: 'A toilet with enough space for a wheelchair, and rails to hold on to.',
+  q_family: 'Is there a baby changing or family room?', h_family: 'A private space to change or feed a baby, or to rest.',
+  q_shade: 'Is there shade and places to sit?', h_shade: 'Covered areas and benches along the way.',
+  q_priority: 'Are there priority seats or a priority queue?', h_priority: 'For pregnant women, older people and anyone who cannot stand for long.',
+  q_calm: 'Are the sound and lighting calm right now?', h_calm: 'No loud music, sirens or flashing lights.',
+  q_crowd: 'Is it easy to move around right now?', h_crowd: 'Not too crowded, and queues are short.',
+  q_quiet: 'Is there a quiet spot to take a break?', h_quiet: 'A calm corner or room away from noise and people.',
+  q_signs: 'Are signs and exits easy to find?', h_signs: 'Clear signs with pictures, and exits you can see.',
+  aY: '✓ Yes', aP: '~ Partly', aN: '✗ No', aU: '? Not sure', autoNext: 'One tap. It moves on by itself.', qOf: 'Question {0} of {1}',
+  savedAns: 'Saved: {0}', undo: 'Undo',
+  fitY: '✓ Good for you', fitP: '~ Check first', fitN: '✗ Not a good fit', fitU: '? Unknown',
+  detailsTitle: 'Which place are you checking?', fName: 'Place name', fArea: 'Area', fType: 'Type of place (optional)', fRole: 'You are a… (optional)', start: 'Start the check',
+  errName: 'Please write the place name.', errArea: 'Please choose the area.',
+  liwa: 'Liwa', mz: 'Madinat Zayed', ruwais: 'Ruwais', mirfa: 'Mirfa', ghayathi: 'Ghayathi', delma: 'Delma', other: 'Other area',
+  park: 'Park', mosque: 'Mosque', mall: 'Mall', beach: 'Beach', festival: 'Festival', food: 'Restaurant or café', otherT: 'Other',
+  vol: 'Volunteer', visitor: 'Visitor', staff: 'Staff', family: 'Family member', someone: 'Checker',
+  noteTitle: 'Anything else people should know?', noteSub: 'Optional. For example: "Quiet before 5 pm" or "Ramp at the side door". Please do not write anyone\'s name or personal details.', save: 'Save the card',
+  geoBtn: '📍 Add this place\'s location', geoSub: 'Only tap this while you are at the place. It lets visitors get directions.', geoWait: 'Finding the location…', geoOk: '✓ Location added', geoErr: 'Could not get the location. You can skip this.', geoRemove: 'Remove location',
+  directions: '🧭 Get directions',
+  forYou: 'For you', everything: 'Access at a glance', everythingElse: 'Everything else', checkedBy: 'Checked {0} · {1}', note: 'Note',
+  disclaimer: 'Checked by volunteers. Places can change, so if something is important for you, check with the place before you go.', delCard: 'Delete this card', delAsk: 'Delete this card from this phone?', delYes: 'Yes, delete', delNo: 'No, keep it', deleted: 'Card deleted.',
+  privTitle: 'Your privacy', priv1: 'Tayseer has no accounts and does not collect personal data.', priv2: 'Your needs and saved cards stay on your phone. You can delete your cards at any time.', priv3: 'A place\'s location is only saved when a checker taps "Add this place\'s location" while at the place.', priv4: 'Directions open in Google Maps only when you tap "Get directions". Sharing uses WhatsApp only when you tap "Share".',
+  shareCard: 'Share card', match: 'Did this match what you found?', matchY: 'Yes, it matched', matchN: 'No, it was different', saveMine: 'Save to my places',
+  sentTitle: 'Card saved', sentSub: 'It is saved on this phone. Share it so others can see it before they go.', viewCard: 'View the card',
+  setTitle: 'Make Tayseer work for you', setFirst: 'Choose what helps you. You can change this any time with the ⚙ button.', setSub: 'Change these any time.',
+  sSize: 'Text size', sz0: 'Normal', sz1: 'Large', sz2: 'Larger', sz3: 'Largest',
+  sTheme: 'Light or dark', thAuto: 'Same as my phone', thLight: 'Light', thDark: 'Dark',
+  sHc: 'High contrast', sEasy: 'Easy Read', sEasySub: 'Bigger pictures, more space, fewer words.', on: 'On', off: 'Off',
+  sLang: 'Language', sSpeak: 'Read aloud', sSpeakSub: 'Tap 🔊 at the top to hear any screen.', skip: 'Skip for now', startApp: 'Start',
+  installTitle: 'Add Tayseer to your home screen', installSub: 'iPhone or iPad: tap Share, then "Add to Home Screen". Android: tap the ⋮ menu, then "Add to Home screen".',
+  noVoice: 'This phone has no English voice. You can add one in your phone\'s accessibility settings, under text to speech.',
+  howTitle: 'How Tayseer works', how1: 'Volunteers check a place in about one minute by answering 10 quick questions.', how2: 'Visitors choose what matters to them, without saying why, and see those answers first.', how3: 'Every card shows when it was checked, because places change. Noise and crowds change with the time of day.', how4: 'Your needs and your saved cards stay on your phone. Tayseer has no accounts and collects no personal data.',
+  foot: 'Tayseer · Tatweer Hackathon 2026 · Track 2: Community', about: 'How Tayseer works',
+  shareText: 'Tayseer access card: {0} ({1})\nChecked {2}\n{3}\nOpen the card: {4}',
+  matchText: 'Tayseer feedback\nCard: {0}\nDid it match? {1}'
+},
+ar: {
+  tagline: 'اعرف قبل أن تذهب', langBtn: 'EN', langAria: 'Switch to English', sizeAria: 'تكبير الخط', setAria: 'الإعدادات', speakAria: 'قراءة هذه الشاشة بصوت عالٍ',
+  back: 'رجوع →', next: 'التالي', myNeeds: '♡ احتياجاتي', myNeedsN: '♡ احتياجاتي ({0})', checkPlace: '＋ افحص مكاناً', all: 'الكل',
+  placesTitle: 'الأماكن', noPlaces: 'لا توجد أماكن هنا بعد. كن أول من يفحص مكاناً.', noMatch: 'لا يوجد مكان يطابق بحثك.',
+  sumNone: 'اضغط "احتياجاتي" لترى ما يهمك أولاً.', bestFirst: 'الأماكن الأنسب لاحتياجاتك تظهر أولاً.', searchLbl: 'ابحث عن مكان', searchPh: 'ابحث بالاسم',
+  checked: 'فُحص {0}', today: 'اليوم', yesterday: 'أمس', daysAgo: 'قبل {0} أيام', old: 'قد تكون المعلومات قديمة',
+  sampleTag: 'مثال', sampleNote: 'هذه بطاقة مثال لتوضيح طريقة عمل تيسير، وليست فحصاً حقيقياً.',
+  needsTitle: 'ما الذي يهمك؟', needsSub: 'اختر ما تشاء. يبقى هذا على هاتفك فقط، ولا أحد يسأل عن السبب.', done: 'تم', picked: '✓ تم الاختيار',
+  scTitle: 'اختصارات (اختياري)', scSub: 'ضغطة واحدة تختار الاحتياجات المعتادة، ويمكنك تعديلها.', sc_preg: 'حامل', sc_kids: 'مع أطفال صغار', sc_older: 'كبير في السن',
+  n_steps: 'سهل للكراسي المتحركة وعربات الأطفال', n_parking: 'موقف قريب', n_toilet: 'دورة مياه مهيأة', n_family: 'غرفة لتغيير الأطفال أو غرفة عائلية', n_priority: 'مقاعد أو طابور أولوية', n_shade: 'ظل وأماكن للراحة', n_calm: 'صوت وإضاءة هادئان', n_crowd: 'غير مزدحم', n_quiet: 'مكان هادئ للاستراحة', n_signs: 'لافتات ومخارج واضحة',
+  q_steps: 'هل يمكن الدخول بدون درج أو رمل ناعم؟', h_steps: 'منحدر أو ممر مستوٍ وثابت من الموقف إلى المدخل، مناسب للكراسي المتحركة وعربات الأطفال.',
+  q_parking: 'هل يوجد موقف مهيأ قريب؟', h_parking: 'مواقف لأصحاب الهمم قرب المدخل.',
+  q_toilet: 'هل توجد دورة مياه مهيأة؟', h_toilet: 'دورة مياه فيها مساحة كافية لكرسي متحرك، ومقابض للإمساك بها.',
+  q_family: 'هل توجد غرفة لتغيير الأطفال أو غرفة عائلية؟', h_family: 'مكان خاص لتغيير الطفل أو إرضاعه، أو للراحة.',
+  q_shade: 'هل يوجد ظل وأماكن للجلوس؟', h_shade: 'أماكن مظللة ومقاعد على الطريق.',
+  q_priority: 'هل توجد مقاعد أولوية أو طابور أولوية؟', h_priority: 'للحوامل وكبار السن وكل من لا يستطيع الوقوف طويلاً.',
+  q_calm: 'هل الصوت والإضاءة هادئان الآن؟', h_calm: 'لا موسيقى عالية ولا صفارات ولا أضواء وامضة.',
+  q_crowd: 'هل التنقل سهل الآن؟', h_crowd: 'المكان غير مزدحم، والطوابير قصيرة.',
+  q_quiet: 'هل يوجد مكان هادئ للاستراحة؟', h_quiet: 'زاوية أو غرفة هادئة بعيدة عن الضجيج والناس.',
+  q_signs: 'هل من السهل إيجاد اللافتات والمخارج؟', h_signs: 'لافتات واضحة فيها صور، ومخارج يمكن رؤيتها.',
+  aY: '✓ نعم', aP: '~ جزئياً', aN: '✗ لا', aU: '? لست متأكداً', autoNext: 'ضغطة واحدة، وينتقل تلقائياً.', qOf: 'السؤال {0} من {1}',
+  savedAns: 'تم الحفظ: {0}', undo: 'تراجع',
+  fitY: '✓ مناسب لك', fitP: '~ تأكد أولاً', fitN: '✗ غير مناسب', fitU: '? غير معروف',
+  detailsTitle: 'أي مكان تفحص؟', fName: 'اسم المكان', fArea: 'المنطقة', fType: 'نوع المكان (اختياري)', fRole: 'أنت… (اختياري)', start: 'ابدأ الفحص',
+  errName: 'يرجى كتابة اسم المكان.', errArea: 'يرجى اختيار المنطقة.',
+  liwa: 'ليوا', mz: 'مدينة زايد', ruwais: 'الرويس', mirfa: 'المرفأ', ghayathi: 'غياثي', delma: 'دلما', other: 'منطقة أخرى',
+  park: 'حديقة', mosque: 'مسجد', mall: 'مركز تسوق', beach: 'شاطئ', festival: 'مهرجان', food: 'مطعم أو مقهى', otherT: 'أخرى',
+  vol: 'متطوع', visitor: 'زائر', staff: 'موظف', family: 'أحد أفراد العائلة', someone: 'مُدقق',
+  noteTitle: 'هل هناك شيء آخر يجب أن يعرفه الناس؟', noteSub: 'اختياري. مثلاً: "هادئ قبل الساعة 5 مساءً" أو "يوجد منحدر عند الباب الجانبي". يرجى عدم كتابة أسماء الأشخاص أو أي بيانات شخصية.', save: 'احفظ البطاقة',
+  geoBtn: '📍 أضف موقع هذا المكان', geoSub: 'اضغط هنا فقط وأنت في المكان، ليتمكن الزوار من معرفة الطريق.', geoWait: 'جارٍ تحديد الموقع…', geoOk: '✓ تمت إضافة الموقع', geoErr: 'تعذّر تحديد الموقع. يمكنك تخطي هذه الخطوة.', geoRemove: 'إزالة الموقع',
+  directions: '🧭 اعرف الطريق',
+  forYou: 'لك', everything: 'لمحة عن سهولة الوصول', everythingElse: 'كل شيء آخر', checkedBy: 'فُحص {0} · {1}', note: 'ملاحظة',
+  disclaimer: 'فحصها متطوعون. الأماكن قد تتغير، فإذا كان أمر ما مهماً لك، تأكد من المكان قبل الذهاب.', delCard: 'احذف هذه البطاقة', delAsk: 'هل تريد حذف هذه البطاقة من هذا الهاتف؟', delYes: 'نعم، احذفها', delNo: 'لا، أبقِها', deleted: 'تم حذف البطاقة.',
+  privTitle: 'خصوصيتك', priv1: 'لا توجد حسابات في تيسير، ولا يجمع أي بيانات شخصية.', priv2: 'احتياجاتك وبطاقاتك المحفوظة تبقى على هاتفك، ويمكنك حذف بطاقاتك في أي وقت.', priv3: 'يُحفظ موقع المكان فقط عندما يضغط المدقق "أضف موقع هذا المكان" وهو في المكان.', priv4: 'تُفتح الاتجاهات في خرائط Google فقط عندما تضغط "اعرف الطريق"، وتتم المشاركة عبر واتساب فقط عندما تضغط "شارك".',
+  shareCard: 'شارك البطاقة', match: 'هل تطابقت مع ما وجدته؟', matchY: 'نعم، تطابقت', matchN: 'لا، كانت مختلفة', saveMine: 'احفظ في أماكني',
+  sentTitle: 'تم حفظ البطاقة', sentSub: 'البطاقة محفوظة على هذا الهاتف. شاركها ليراها الآخرون قبل أن يذهبوا.', viewCard: 'اعرض البطاقة',
+  setTitle: 'اجعل تيسير مناسباً لك', setFirst: 'اختر ما يساعدك. يمكنك التغيير في أي وقت من زر ⚙.', setSub: 'يمكنك تغيير هذه الإعدادات في أي وقت.',
+  sSize: 'حجم الخط', sz0: 'عادي', sz1: 'كبير', sz2: 'أكبر', sz3: 'الأكبر',
+  sTheme: 'فاتح أو داكن', thAuto: 'مثل هاتفي', thLight: 'فاتح', thDark: 'داكن',
+  sHc: 'تباين عالٍ', sEasy: 'قراءة سهلة', sEasySub: 'صور أكبر، ومسافات أوسع، وكلمات أقل.', on: 'تشغيل', off: 'إيقاف',
+  sLang: 'اللغة', sSpeak: 'القراءة بصوت عالٍ', sSpeakSub: 'اضغط 🔊 في الأعلى لسماع أي شاشة.', skip: 'تخطَّ الآن', startApp: 'ابدأ',
+  installTitle: 'أضف تيسير إلى شاشتك الرئيسية', installSub: 'آيفون أو آيباد: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية". أندرويد: اضغط القائمة ⋮ ثم "إضافة إلى الشاشة الرئيسية".',
+  noVoice: 'لا يوجد صوت عربي على هذا الهاتف. يمكنك إضافته من إعدادات إمكانية الوصول في هاتفك، ضمن تحويل النص إلى كلام.',
+  howTitle: 'كيف يعمل تيسير', how1: 'يفحص المتطوعون المكان في دقيقة تقريباً بالإجابة عن 10 أسئلة سريعة.', how2: 'يختار الزوار ما يهمهم دون ذكر السبب، ويرون هذه الإجابات أولاً.', how3: 'تُظهر كل بطاقة وقت الفحص لأن الأماكن تتغير، والضجيج والزحام يتغيران حسب الوقت.', how4: 'احتياجاتك وبطاقاتك المحفوظة تبقى على هاتفك. لا حسابات في تيسير ولا يجمع أي بيانات شخصية.',
+  foot: 'تيسير · هاكاثون تطوير 2026 · المسار 2: المجتمع', about: 'كيف يعمل تيسير',
+  shareText: 'بطاقة تيسير: {0} ({1})\nفُحصت {2}\n{3}\nافتح البطاقة: {4}',
+  matchText: 'رأي حول تيسير\nالبطاقة: {0}\nهل تطابقت؟ {1}'
+}};
+
+const prefs = Object.assign({ lang: 'en', size: 0, hc: false, theme: 'auto', easy: false, seen: false }, load('prefs', {}));
+let myNeeds = load('needs', []).filter(k => NEEDS.includes(k));
+let mine = load('mine', []);
+let repo = [];
+function t(k, ...a) { let s = (T[prefs.lang] && T[prefs.lang][k]) || T.en[k] || k; a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const main = document.getElementById('main');
+const ANS = { y: 'aY', p: 'aP', n: 'aN', u: 'aU' }, FIT = { y: 'fitY', p: 'fitP', n: 'fitN', u: 'fitU' };
+const SCORE = { y: 2, p: 1, u: 0, n: -2 };
+
+let askDelete = false, view = 'places', returnTo = 'places', areaFilter = 'all', query = '', cur = null, draft = null, qi = 0, firstRun = false, toastTimer = null;
+
+function validGeo(g) { return Array.isArray(g) && g.length === 2 && g.every(x => typeof x === 'number' && isFinite(x)) && Math.abs(g[0]) <= 90 && Math.abs(g[1]) <= 180; }
+function encodeCard(c) { const j = JSON.stringify({ i: c.id, n: c.name, a: c.area, t: c.type, r: c.role, d: c.date, x: NEEDS.map(k => c.ans[k] || 'u').join(''), o: c.note, g: validGeo(c.geo) ? c.geo : undefined }); return btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function decodeCard(s) {
+  try { const j = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); const ans = {}; NEEDS.forEach((k, i) => { const v = (j.x || '')[i]; ans[k] = 'ypnu'.includes(v) ? v : 'u'; });
+    if (!j.n || typeof j.n !== 'string') return null;
+    const g = Array.isArray(j.g) ? j.g.map(Number) : null;
+    return { id: String(j.i || Date.now()), name: j.n.slice(0, 80), area: AREAS.includes(j.a) ? j.a : 'other', type: TYPES.includes(j.t) ? j.t : '', role: ROLES.includes(j.r) ? j.r : '', date: j.d || new Date().toISOString(), ans, note: String(j.o || '').slice(0, 200), geo: validGeo(g) ? g : null };
+  } catch (e) { return null; }
+}
+function score(c) { return myNeeds.reduce((s, k) => s + SCORE[c.ans[k] || 'u'], 0); }
+function allCards() {
+  const seen = new Set(), out = [];
+  [...mine, ...repo].forEach(c => { if (!seen.has(c.id)) { seen.add(c.id); out.push(c); } });
+  return out.sort((a, b) => (a.sample ? 1 : 0) - (b.sample ? 1 : 0) || (myNeeds.length ? score(b) - score(a) : 0) || new Date(b.date) - new Date(a.date));
+}
+function age(d) { const days = Math.floor((Date.now() - new Date(d)) / 864e5); return days <= 0 ? t('today') : days === 1 ? t('yesterday') : t('daysAgo', days); }
+function when(d) { return new Date(d).toLocaleString(prefs.lang === 'ar' ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
+function linkFor(c) { return location.href.split('#')[0] + '#c=' + encodeCard(c); }
+function mapsLink(g) { return `https://www.google.com/maps/dir/?api=1&destination=${g[0]},${g[1]}`; }
+
+function render(v) {
+  if (v) view = v;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (view !== 'question' && view !== 'note') hideToast();
+  main.innerHTML = (screens[view] || screens.places)();
+  wire();
+  const h = main.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); document.getElementById('live').textContent = h.textContent; }
+  window.scrollTo(0, 0);
+}
+function back(to, label) { return `<button class="backbtn" type="button" data-go="${to}">${label || t('back')}</button>`; }
+function bar(pct, label) { return `<div class="progress" role="progressbar" aria-label="${esc(label || '')}" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`; }
+function pill(cls, txt) { return `<span class="pill ${cls}">${txt}</span>`; }
+function ic(s) { return `<span aria-hidden="true">${s}</span>`; }
+function choiceRow(key, options, current) { return `<div class="chips" role="group">${options.map(([val, label]) => `<button class="chip" type="button" data-pref="${key}" data-val="${val}" aria-pressed="${String(current) === String(val)}">${label}</button>`).join('')}</div>`; }
+
+function placeItem(c) {
+  let pills;
+  if (myNeeds.length) pills = myNeeds.map(k => pill(c.ans[k] || 'u', t(ANS[c.ans[k] || 'u']).split(' ')[0] + ' ' + t('n_' + k))).join('');
+  else { const cnt = { y: 0, p: 0, n: 0, u: 0 }; NEEDS.forEach(k => cnt[c.ans[k] || 'u']++); pills = ['y', 'p', 'n', 'u'].filter(k => cnt[k]).map(k => pill(k, t(ANS[k]).split(' ')[0] + ' ' + cnt[k])).join(''); }
+  const days = (Date.now() - new Date(c.date)) / 864e5;
+  return `<button class="place" type="button" data-card="${esc(c.id)}"><b>${esc(c.name)} ${c.sample ? pill('sample', t('sampleTag')) : ''}</b>
+    <span class="meta">${t(c.area)} · ${t('checked', age(c.date))}${days > 90 ? ' · ⚠ ' + t('old') : ''}</span><span class="pills">${pills}</span></button>`;
+}
+function listHTML() {
+  const q = query.trim().toLowerCase();
+  const cards = allCards().filter(c => (areaFilter === 'all' || c.area === areaFilter) && (!q || c.name.toLowerCase().includes(q)));
+  if (cards.length) return cards.map(placeItem).join('');
+  return `<p>${q ? t('noMatch') : t('noPlaces')}</p>`;
+}
+
+const screens = {
+  places() {
+    const cards = allCards();
+    const areasHere = AREAS.filter(a => cards.some(c => c.area === a));
+    const chips = [`<button class="chip" type="button" data-area="all" aria-pressed="${areaFilter === 'all'}">${t('all')}</button>`]
+      .concat(areasHere.map(a => `<button class="chip" type="button" data-area="${a}" aria-pressed="${areaFilter === a}">${t(a)}</button>`)).join('');
+    return `<div class="row2"><button class="btn ghost small" type="button" data-go="needs">${myNeeds.length ? t('myNeedsN', myNeeds.length) : t('myNeeds')}</button>
+      <button class="btn small" type="button" id="newCheck">${t('checkPlace')}</button></div>
+      <h2>${t('placesTitle')}</h2>
+      <p>${myNeeds.length ? t('bestFirst') : t('sumNone')}</p>
+      <label class="sr" for="iSearch">${t('searchLbl')}</label>
+      <input class="search" type="search" id="iSearch" placeholder="🔍 ${t('searchPh')}" value="${esc(query)}" autocomplete="off">
+      <div class="chips" role="group">${chips}</div>
+      <div id="list" style="display:flex;flex-direction:column;gap:.8rem">${listHTML()}</div>
+      <div class="bottom"><button class="link" type="button" data-go="how">${t('about')}</button></div>`;
+  },
+  needs() {
+    const tiles = NEEDS.map(k => { const on = myNeeds.includes(k);
+      return `<button class="tile" type="button" data-need="${k}" aria-pressed="${on}"><span class="ic" aria-hidden="true">${ICON[k]}</span><span>${t('n_' + k)}${on ? `<br><span class="picked">${t('picked')}</span>` : ''}</span></button>`; }).join('');
+    const sc = Object.keys(SHORTCUTS).map(k => `<button class="chip" type="button" data-sc="${k}" aria-pressed="${SHORTCUTS[k].every(n => myNeeds.includes(n))}">${ic(SC_ICON[k])} ${t('sc_' + k)}</button>`).join('');
+    return `${back('places')}<h2>${t('needsTitle')}</h2><p>${t('needsSub')}</p>
+      <p class="lbl">${t('scTitle')}</p><div class="chips" role="group">${sc}</div><p class="hide-easy" style="font-size:.9rem">${t('scSub')}</p>
+      <div class="tiles" role="group">${tiles}</div>
+      <div class="bottom"><button class="btn" type="button" data-go="places">${t('done')}</button></div>`;
+  },
+  settings() {
+    const voice = 'speechSynthesis' in window ? `<div class="setting"><p class="lbl">${ic('🔊')} ${t('sSpeak')}</p><p>${t('sSpeakSub')}</p></div>` : '';
+    return `${firstRun ? '' : back(returnTo)}<h2>${t('setTitle')}</h2><p>${firstRun ? t('setFirst') : t('setSub')}</p>
+      <div class="setting"><p class="lbl">${t('sLang')}</p>${choiceRow('lang', [['en', 'English'], ['ar', 'العربية']], prefs.lang)}</div>
+      <div class="setting"><p class="lbl">${t('sSize')}</p>${choiceRow('size', [[0, t('sz0')], [1, t('sz1')], [2, t('sz2')], [3, t('sz3')]], prefs.size)}</div>
+      <div class="setting"><p class="lbl">${t('sEasy')}</p><p>${t('sEasySub')}</p>${choiceRow('easy', [[false, t('off')], [true, t('on')]], prefs.easy)}</div>
+      <div class="setting"><p class="lbl">${t('sTheme')}</p>${choiceRow('theme', [['auto', t('thAuto')], ['light', t('thLight')], ['dark', t('thDark')]], prefs.theme)}</div>
+      <div class="setting"><p class="lbl">${t('sHc')}</p>${choiceRow('hc', [[false, t('off')], [true, t('on')]], prefs.hc)}</div>
+      ${voice}
+      <div class="setting"><p class="lbl">${ic('📲')} ${t('installTitle')}</p><p>${t('installSub')}</p></div>
+      <div class="bottom">${firstRun ? `<button class="btn" type="button" id="finishSet">${t('startApp')}</button><button class="btn ghost" type="button" id="skipSet">${t('skip')}</button>` : `<button class="btn" type="button" data-go="${returnTo}">${t('done')}</button>`}</div>`;
+  },
+  details() {
+    const ch = (list, field) => list.map(k => `<button class="chip" type="button" data-set="${field}" data-val="${k}" aria-pressed="${draft[field] === k}">${t(k)}</button>`).join('');
+    return `${back('places')}${bar(5, t('detailsTitle'))}<h2>${t('detailsTitle')}</h2>
+      <label class="f">${t('fName')}<input type="text" id="iName" maxlength="80" value="${esc(draft.name)}" autocomplete="off"></label>
+      <p class="lbl">${t('fArea')}</p><div class="chips" role="group">${ch(AREAS, 'area')}</div>
+      <p class="lbl">${t('fType')}</p><div class="chips" role="group">${ch(TYPES, 'type')}</div>
+      <p class="lbl">${t('fRole')}</p><div class="chips" role="group">${ch(ROLES, 'role')}</div>
+      <p id="err" class="err" role="alert"></p>
+      <div class="bottom"><button class="btn" type="button" id="startQ">${t('start')}</button></div>`;
+  },
+  question() {
+    const k = NEEDS[qi], a = draft.ans[k];
+    const btn = (v) => `<button type="button" class="${v}" data-ans="${v}" aria-pressed="${a === v}">${t(ANS[v])}</button>`;
+    return `${back(qi === 0 ? 'details' : 'prevq')}
+      <p style="font-weight:800">${t('qOf', qi + 1, NEEDS.length)}</p>${bar(10 + (qi / NEEDS.length) * 80, t('qOf', qi + 1, NEEDS.length))}
+      <div class="qic" aria-hidden="true">${ICON[k]}</div>
+      <h2 style="text-align:center">${t('q_' + k)}</h2>
+      <p style="text-align:center">${t('h_' + k)}</p>
+      <div class="bottom"><div class="ans" role="group">${btn('y')}${btn('p')}${btn('n')}${btn('u')}</div>
+      <p class="hide-easy" style="text-align:center">${t('autoNext')}</p></div>`;
+  },
+  note() {
+    const g = draft.geo;
+    return `${back('lastq')}${bar(95, t('noteTitle'))}<h2>${t('noteTitle')}</h2><p>${t('noteSub')}</p>
+      <textarea id="iNote" rows="3" maxlength="200" aria-label="${t('note')}">${esc(draft.note)}</textarea>
+      <div class="setting">
+        ${g ? `<p class="ok" role="status">${t('geoOk')}</p><button class="link" type="button" id="geoDel">${t('geoRemove')}</button>`
+            : `<button class="btn ghost" type="button" id="geoAdd">${t('geoBtn')}</button><p>${t('geoSub')}</p><p id="geoMsg" role="status"></p>`}
+      </div>
+      <div class="bottom"><button class="btn" type="button" id="saveCard">${t('save')}</button></div>`;
+  },
+  card() {
+    const c = cur; if (!c) return screens.places();
+    const isMine = mine.some(m => m.id === c.id) || repo.some(m => m.id === c.id);
+    const row = (k, forYou) => { const v = c.ans[k] || 'u';
+      return `<div class="row ${forYou ? 'mine-' + v : ''}"><span class="ic" aria-hidden="true">${ICON[k]}</span><span class="txt">${t('n_' + k)}</span>${pill(v, t(forYou ? FIT[v] : ANS[v]))}</div>`; };
+    const forYou = myNeeds.length ? `<h3>${t('forYou')}</h3>${myNeeds.map(k => row(k, true)).join('')}` : '';
+    const rest = NEEDS.filter(k => !myNeeds.includes(k));
+    const days = (Date.now() - new Date(c.date)) / 864e5;
+    return `${back('places')}
+      <h2>${esc(c.name)}</h2>
+      ${c.sample ? `<p class="pill sample" style="white-space:normal">${t('sampleNote')}</p>` : ''}
+      <p class="meta" style="font-size:.95rem">${t(c.area)}${c.type ? ' · ' + t(c.type) : ''}</p>
+      <p>${t('checkedBy', when(c.date), c.role ? t(c.role) : t('someone'))}${days > 90 ? ' ⚠ ' + t('old') : ''}</p>
+      ${validGeo(c.geo) ? `<a class="btn ghost" href="${mapsLink(c.geo)}" target="_blank" rel="noopener">${t('directions')}</a>` : ''}
+      ${forYou}
+      ${rest.length ? `<h3>${myNeeds.length ? t('everythingElse') : t('everything')}</h3>${rest.map(k => row(k, false)).join('')}` : ''}
+      ${c.note ? `<div class="card"><b>${t('note')}:</b> <span>${esc(c.note)}</span></div>` : ''}
+      <p class="disclaimer">${t('disclaimer')}</p>
+      <div class="bottom">
+        ${!isMine ? `<button class="btn" type="button" id="saveMine">${t('saveMine')}</button>` : ''}
+        <button class="btn ${isMine ? '' : 'ghost'}" type="button" id="shareCard">${t('shareCard')}</button>
+        <p class="lbl">${t('match')}</p>
+        <div class="row2"><button class="btn ghost small" type="button" data-match="y">${t('matchY')}</button><button class="btn ghost small" type="button" data-match="n">${t('matchN')}</button></div>
+        ${mine.some(m => m.id === c.id) ? (askDelete ? `<p class="lbl" role="alert">${t('delAsk')}</p><div class="row2"><button class="btn small" type="button" id="delYes">${t('delYes')}</button><button class="btn ghost small" type="button" id="delNo">${t('delNo')}</button></div>` : `<button class="link" type="button" id="delCard">${t('delCard')}</button>`) : ''}
+      </div>`;
+  },
+  saved() {
+    return `<h2>${t('sentTitle')}</h2><p>${t('sentSub')}</p>
+      <div class="bottom"><button class="btn" type="button" id="shareCard">${t('shareCard')}</button>
+      <button class="btn ghost" type="button" data-go="card">${t('viewCard')}</button></div>`;
+  },
+  how() {
+    return `${back('places')}<h2>${t('howTitle')}</h2>
+      <div class="card"><p>${t('how1')}</p><br><p>${t('how2')}</p><br><p>${t('how3')}</p></div>
+      <div class="setting"><p class="lbl">${ic('🔒')} ${t('privTitle')}</p><p>${t('priv1')}</p><p>${t('priv2')}</p><p>${t('priv3')}</p><p>${t('priv4')}</p></div>
+      <p class="disclaimer">${t('disclaimer')}</p>
+      <div class="setting"><p class="lbl">${ic('📲')} ${t('installTitle')}</p><p>${t('installSub')}</p></div>`;
+  }
+};
+
+function showToast(text, undoFn) {
+  clearTimeout(toastTimer);
+  const box = document.getElementById('toast');
+  box.innerHTML = `<div class="in"><span>${esc(text)}</span>${undoFn ? `<button type="button" id="undoBtn">${t('undo')}</button>` : ''}</div>`;
+  if (undoFn) document.getElementById('undoBtn').onclick = () => { hideToast(); undoFn(); };
+  document.body.classList.add('has-toast');
+  toastTimer = setTimeout(hideToast, 6000);
+}
+function hideToast() { clearTimeout(toastTimer); const box = document.getElementById('toast'); if (box) box.innerHTML = ''; document.body.classList.remove('has-toast'); }
+
+function shareCard(c) {
+  const sum = NEEDS.map(k => (c.ans[k] === 'y' ? '✓' : c.ans[k] === 'p' ? '~' : c.ans[k] === 'n' ? '✗' : '?') + ' ' + t('n_' + k)).join('\n');
+  const txt = t('shareText', c.name, t(c.area), when(c.date), sum, linkFor(c));
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+function wire() {
+  main.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+    const to = b.dataset.go;
+    if (to === 'prevq') { qi = Math.max(0, qi - 1); return render('question'); }
+    if (to === 'lastq') { qi = NEEDS.length - 1; return render('question'); }
+    render(to);
+  });
+  const s = document.getElementById('iSearch');
+  if (s) s.oninput = () => { query = s.value; document.getElementById('list').innerHTML = listHTML(); wireList(); };
+  wireList();
+  main.querySelectorAll('[data-area]').forEach(b => b.onclick = () => { areaFilter = b.dataset.area; render('places'); main.querySelector(`[data-area="${areaFilter}"]`).focus(); });
+  main.querySelectorAll('[data-need]').forEach(b => b.onclick = () => {
+    const k = b.dataset.need; myNeeds = myNeeds.includes(k) ? myNeeds.filter(x => x !== k) : NEEDS.filter(x => x === k || myNeeds.includes(x));
+    store('needs', myNeeds); render('needs'); main.querySelector(`[data-need="${k}"]`).focus();
+  });
+  main.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => {
+    const set = SHORTCUTS[b.dataset.sc], all = set.every(n => myNeeds.includes(n));
+    myNeeds = all ? myNeeds.filter(n => !set.includes(n)) : NEEDS.filter(n => myNeeds.includes(n) || set.includes(n));
+    store('needs', myNeeds); render('needs'); main.querySelector(`[data-sc="${b.dataset.sc}"]`).focus();
+  });
+  main.querySelectorAll('[data-pref]').forEach(b => b.onclick = () => {
+    const k = b.dataset.pref, v = b.dataset.val;
+    prefs[k] = k === 'size' ? +v : (v === 'true' ? true : v === 'false' ? false : v);
+    applyPrefs(); render('settings'); const el = main.querySelector(`[data-pref="${k}"][data-val="${v}"]`); if (el) el.focus();
+  });
+  const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
+  const finish = () => { prefs.seen = true; firstRun = false; applyPrefs(); render('places'); };
+  on('finishSet', finish); on('skipSet', finish);
+  on('newCheck', () => { draft = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '', area: '', type: '', role: '', ans: {}, note: '', date: '', geo: null }; qi = 0; render('details'); });
+  main.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+    draft.name = document.getElementById('iName').value; const f = b.dataset.set;
+    draft[f] = draft[f] === b.dataset.val && f !== 'area' ? '' : b.dataset.val; render('details'); main.querySelector(`[data-set="${f}"][data-val="${b.dataset.val}"]`).focus();
+  });
+  on('startQ', () => {
+    draft.name = document.getElementById('iName').value.trim();
+    const err = document.getElementById('err');
+    if (!draft.name) { err.textContent = t('errName'); document.getElementById('iName').focus(); return; }
+    if (!draft.area) { err.textContent = t('errArea'); return; }
+    qi = 0; render('question');
+  });
+  main.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
+    const k = NEEDS[qi], prevVal = draft.ans[k], atQ = qi, val = b.dataset.ans;
+    draft.ans[k] = val;
+    const undo = () => { if (prevVal === undefined) delete draft.ans[k]; else draft.ans[k] = prevVal; qi = atQ; render('question'); };
+    if (qi < NEEDS.length - 1) { qi++; render('question'); } else render('note');
+    showToast(t('savedAns', t(ANS[val])), undo);
+  });
+  on('geoAdd', () => {
+    const msg = document.getElementById('geoMsg');
+    draft.note = document.getElementById('iNote').value;
+    if (!('geolocation' in navigator)) { msg.textContent = t('geoErr'); return; }
+    msg.textContent = t('geoWait');
+    navigator.geolocation.getCurrentPosition(p => { draft.geo = [+p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5)]; render('note'); },
+      () => { const m = document.getElementById('geoMsg'); if (m) m.textContent = t('geoErr'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
+  on('geoDel', () => { draft.note = document.getElementById('iNote').value; draft.geo = null; render('note'); });
+  on('saveCard', () => {
+    draft.note = document.getElementById('iNote').value.trim().slice(0, 200);
+    draft.date = new Date().toISOString();
+    NEEDS.forEach(k => { if (!draft.ans[k]) draft.ans[k] = 'u'; });
+    mine = mine.filter(m => m.id !== draft.id).concat([JSON.parse(JSON.stringify(draft))]); store('mine', mine);
+    cur = mine[mine.length - 1]; draft = null; hideToast(); render('saved');
+  });
+  on('shareCard', () => shareCard(cur));
+  on('delCard', () => { askDelete = true; render('card'); const y = document.getElementById('delYes'); if (y) y.focus(); });
+  on('delNo', () => { askDelete = false; render('card'); });
+  on('delYes', () => { askDelete = false; mine = mine.filter(m => m.id !== cur.id); store('mine', mine); cur = null; render('places'); showToast(t('deleted')); });
+  on('saveMine', () => { if (cur && !mine.some(m => m.id === cur.id)) { mine.push(cur); store('mine', mine); } render('card'); });
+  main.querySelectorAll('[data-match]').forEach(b => b.onclick = () => {
+    const txt = t('matchText', cur.name + ' (' + when(cur.date) + ')', b.dataset.match === 'y' ? t('matchY') : t('matchN'));
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  });
+}
+function wireList() { main.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { cur = allCards().find(c => c.id === b.dataset.card); askDelete = false; render('card'); }); }
+
+let baseFont = 0;
+const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function applyPrefs() {
+  const html = document.documentElement;
+  html.lang = prefs.lang; html.dir = prefs.lang === 'ar' ? 'rtl' : 'ltr';
+  if (!baseFont) baseFont = parseFloat(getComputedStyle(html).fontSize) || 16;
+  html.style.fontSize = (baseFont * SIZES[prefs.size || 0]) + 'px';
+  const dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && darkMQ && darkMQ.matches);
+  document.body.classList.toggle('dark', !!dark && !prefs.hc);
+  document.body.classList.toggle('hc', !!prefs.hc);
+  document.body.classList.toggle('easy', !!prefs.easy);
+  document.body.classList.toggle('big', (prefs.size || 0) >= 2);
+  document.getElementById('tag').textContent = t('tagline');
+  document.getElementById('foot').textContent = t('foot');
+  const bl = document.getElementById('bLang'); bl.textContent = t('langBtn'); bl.setAttribute('aria-label', t('langBtn') + ' ' + t('langAria'));
+  document.getElementById('bSize').setAttribute('aria-label', 'A+ ' + t('sizeAria'));
+  document.getElementById('bSet').setAttribute('aria-label', t('setAria'));
+  const bs = document.getElementById('bSpeak'); bs.setAttribute('aria-label', t('speakAria'));
+  if (!('speechSynthesis' in window)) bs.hidden = true;
+  store('prefs', prefs);
+}
+if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', applyPrefs);
+function keepDraft() { if (!draft) return; const n = document.getElementById('iName'), o = document.getElementById('iNote'); if (n) draft.name = n.value; if (o) draft.note = o.value; }
+document.getElementById('bLang').onclick = () => { keepDraft(); prefs.lang = prefs.lang === 'en' ? 'ar' : 'en'; applyPrefs(); render(); };
+document.getElementById('bSize').onclick = () => { prefs.size = ((prefs.size || 0) + 1) % SIZES.length; applyPrefs(); if (view === 'settings') render('settings'); };
+document.getElementById('bSet').onclick = () => { keepDraft(); if (view !== 'settings') returnTo = view; render('settings'); };
+function pickVoice() { const want = prefs.lang === 'ar' ? 'ar' : 'en'; return (speechSynthesis.getVoices() || []).find(v => (v.lang || '').toLowerCase().startsWith(want)); }
+document.getElementById('bSpeak').onclick = () => {
+  if (!('speechSynthesis' in window)) return;
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  const voices = speechSynthesis.getVoices() || [], v = pickVoice();
+  if (voices.length && !v) { showToast(t('noVoice')); return; }
+  const parts = [...main.querySelectorAll('h2, h3, p, .row, .place, .tile, .ans button, .btn, .chip')].map(e => e.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const u = new SpeechSynthesisUtterance(parts.join('. '));
+  u.lang = prefs.lang === 'ar' ? 'ar-SA' : 'en-US'; if (v) u.voice = v; u.rate = 0.95;
+  speechSynthesis.speak(u);
+};
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+const SAMPLE = [{ id: 'sample-1', sample: true, name: 'Sample card', area: 'liwa', type: 'festival', role: 'vol', date: '2026-12-13T14:10:00Z', ans: { steps: 'p', parking: 'y', toilet: 'y', family: 'y', shade: 'y', priority: 'n', calm: 'n', crowd: 'n', quiet: 'y', signs: 'p' }, note: 'Quieter before 4 pm.' }];
+function boot() {
+  applyPrefs();
+  const m = location.hash.match(/^#c=(.+)$/);
+  if (m) { const shared = decodeCard(m[1]); if (shared) { cur = shared; return render('card'); } }
+  if (!prefs.seen) { firstRun = true; return render('settings'); }
+  render('places');
+}
+fetch('cards.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { repo = (j && Array.isArray(j.cards)) ? j.cards : SAMPLE; }).catch(() => { repo = SAMPLE; }).finally(boot);
+window.addEventListener('hashchange', boot);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
