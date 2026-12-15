@@ -1,71 +1,78 @@
 # Tayseer | تيسير
 
-**Know before you go.**
+Know before you go.
 
-Tayseer is a simple web app that lets people find out, before they leave home, whether a place in Al Dhafra will work for their needs. It covers physical needs like steps, soft sand and accessible toilets, and also hidden ones like noise, crowds and having a quiet spot to take a break.
+Tayseer is a simple web app that helps you find out, before you leave home, if a place in Al Dhafra works for your needs. That means physical things like steps, soft sand and accessible toilets, and also hidden things like noise, crowds and having a quiet spot to take a break.
 
-Built for the Tatweer Hackathon, Edition 2 (Al Dhafra), Track 2: Community.
+We built it for the Tatweer Hackathon, Edition 2 (Al Dhafra), Track 2: Community.
 
-**Try it:** https://tayseer-uae.github.io/tayseer/
+Try it here: https://tayseer-uae.github.io/tayseer/
 
-## Why I built it
+## Why we built it
 
-Many people can't tell if a place will be okay for them until they get there. So they guess, call around, or stay home. Most access guides only think about wheelchairs, but not every disability is visible. As a person of determination myself, I know that noise, crowds and not knowing what to expect can stop someone from going out just as much as a step can.
+A lot of people can't tell if a place will be okay for them until they actually get there. So they guess, call around, or just stay home. Most access guides only think about wheelchairs, but not every disability is visible.
 
-Tayseer is for everyone: People of Determination with physical or hidden disabilities, families with young kids, pregnant women and older adults. Local young people from Al Dhafra are the Access Checkers who keep it up to date.
+I'm a person of determination myself, and I know that noise, crowds and not knowing what to expect can keep someone at home just as much as a step can.
+
+Tayseer is for everyone. People of determination with physical or hidden disabilities, families with young kids, pregnant women and older adults can all use it. Young people from Al Dhafra are the Access Checkers who visit places and keep the cards up to date.
 
 ## How it works
 
-**Checking a place (volunteers)**
-1. Tap "Check a place", write the place name and pick the area.
-2. Answer 10 quick questions with one tap each: Yes, Partly, No or Not sure.
-3. Add a note if you want, and the place's location if you are there.
+### Checking a place (for volunteers)
+
+1. Tap "Check a place", write the name of the place and pick the area.
+2. Answer 10 quick questions. Each one is a single tap: Yes, Partly, No or Not sure.
+3. Add a note if you want. If you are at the place, you can also add its location.
 4. Save the card and share it.
 
-**Visiting a place (anyone)**
-1. Optional: tap "My needs" and pick what matters to you. Nobody asks why. There are shortcuts for pregnancy, young kids and older adults.
-2. Places that match your needs best are shown first.
-3. Open a card to see your needs at the top: Good for you, Check first, or Not a good fit.
+### Visiting a place (for anyone)
+
+1. If you want, tap "My needs" and pick what matters to you. The app never asks why. There are also shortcuts for pregnancy, young kids and older adults.
+2. The places that match your needs best show up first.
+3. Open a card and your needs are at the top, marked Good for you, Check first or Not a good fit.
 4. Tap "Get directions" to open the place in Google Maps.
 
-**The 10 questions**
-Easy for wheelchairs and strollers, parking close by, accessible toilet, baby changing or family room, shade and places to rest, priority seats or queue, calm sound and light, not too crowded, a quiet spot for a break, and clear signs and exits.
+### The 10 questions
+
+The questions cover easy access for wheelchairs and strollers, parking close by, an accessible toilet, baby changing or a family room, shade and places to rest, priority seats or queue, calm sound and light, not too crowded, a quiet spot for a break, and clear signs and exits.
 
 Every card shows the date and time it was checked, because noise and crowds change during the day.
 
 ## Accessibility
 
-- Arabic and English
-- Text size follows the phone's own setting, with 4 extra sizes
-- Light, dark (or same as the phone) and high contrast
-- Easy Read mode: bigger pictures, more space, fewer words
-- Read aloud on any screen
-- Works with screen readers (VoiceOver and TalkBack)
-- Big buttons, a Back button everywhere, and Undo after every answer
-- Nothing is shown by colour alone: every answer has a symbol and a word
-- No flashing or moving parts
-- Works offline after the first visit
-- Can be added to the home screen like a normal app
+We wanted anyone to be able to use Tayseer, so we built in:
 
-I checked every screen in light, dark, high contrast, Easy Read and Arabic with the axe-core accessibility checker, using the WCAG 2.2 AA rules.
+- Arabic and English
+- Text size that follows your phone's setting, plus 4 bigger sizes
+- Light mode, dark mode (or same as your phone) and high contrast
+- Easy Read mode with bigger pictures, more space and fewer words
+- Read aloud on every screen
+- Support for screen readers like VoiceOver and TalkBack
+- Big buttons, a Back button on every screen and Undo after every answer
+- No information shown by colour alone, so every answer has a symbol and a word
+- Nothing that flashes or moves
+- Works offline after the first visit
+- Can be added to your home screen like a normal app
+
+We checked every screen in light, dark, high contrast, Easy Read and Arabic with the axe-core accessibility checker, using the WCAG 2.2 AA rules.
 
 ## Privacy
 
 - No accounts and no personal data.
-- Your needs and your saved cards stay on your phone. You can delete your own cards at any time.
-- A place's location is only saved when a checker taps "Add this place's location" while at the place.
-- Directions open in Google Maps only when you tap "Get directions". Sharing uses WhatsApp only when you tap "Share".
-- Checkers are asked not to write anyone's name or personal details in notes.
+- Your needs and your saved cards stay on your phone, and you can delete your own cards any time.
+- A place's location is only saved when a checker taps "Add this place's location" while they are there.
+- Google Maps only opens when you tap "Get directions", and WhatsApp only opens when you tap "Share".
+- We ask checkers not to write anyone's name or personal details in their notes.
 
-Cards are checked by volunteers and places can change, so if something is important for you, check with the place before you go.
+Volunteers check the cards, and places can change. If something really matters to you, check with the place before you go.
 
 ## Adding cards to the shared list
 
-Cards saved in the app stay on the checker's phone and can be shared as a link. To add a card to the list everyone sees, add it to `cards.json`. Cards marked `"sample": true` are examples only and are not real checks.
+Cards saved in the app stay on the checker's phone and can be shared as a link. To add a card to the list everyone sees, add it to `cards.json`. Cards marked `"sample": true` are only examples, not real checks.
 
 ## What works and who tested it
 
-_To be filled in after testing on 15 December 2026._
+_We will fill this in after testing on 15 December 2026._
 
 ## Files
 
@@ -79,14 +86,14 @@ _To be filled in after testing on 15 December 2026._
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, hosted on GitHub Pages. No frameworks, no libraries and no server. Directions use Google Maps URLs, which need no API key. All code was written during the Tatweer Hackathon, December 2026.
+Plain HTML, CSS and JavaScript, hosted on GitHub Pages. We didn't use any frameworks, libraries or servers. Directions use Google Maps links, which don't need an API key. We wrote all the code during the Tatweer Hackathon in December 2026.
 
 ## Team
 
 Team Tayseer (GitHub: tayseer-uae)
 
 - Layan Zeitoun (layan007), Mechanical Engineering, Abu Dhabi University
-- rateelmxa-cloud
+- Rateel (rateelmxa-cloud), Computer Engineering, Abu Dhabi University
 
 ## Licence
 
