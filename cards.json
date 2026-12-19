@@ -19,7 +19,8 @@
         "calm": "n",
         "crowd": "n",
         "quiet": "y",
-        "signs": "p"
+        "signs": "p",
+        "help": "y"
       },
       "note": "Quieter before 4 pm."
     }
