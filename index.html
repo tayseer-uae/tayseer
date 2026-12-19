@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Tayseer | تيسير</title>
 <meta name="description" content="Tayseer: know before you go. Simple access cards for places in Al Dhafra, for people with visible and hidden disabilities, families and older adults.">
 <meta name="theme-color" content="#2f5d50">
@@ -20,12 +22,12 @@ body { font-family: inherit; font-size: 1rem; background: var(--bg); color: var(
 body.dark { --top:#24493e; --brand:#3f7a68; --brand-ink:#8fd3b8; --soft:#1f3a32; --bg:#111614; --ink:#eef2f0; --muted:#b9c4bf; --line:#46524d; --card:#1c2320; --cardline:#2c3632; --unk-bg:#2a302d; --unk:#dfe5e2; --unk-b:#868e96; }
 body.hc { --top:#0f2e25; --brand:#0f2e25; --brand-ink:#0f2e25; --soft:#fff; --bg:#fff; --ink:#000; --muted:#000; --line:#000; --card:#fff; --cardline:#000; --good:#000; --mid:#000; --bad:#000; --unk:#000; --good-bg:#fff; --mid-bg:#fff; --bad-bg:#fff; --unk-bg:#fff; --good-b:#000; --mid-b:#000; --bad-b:#000; --unk-b:#000; }
 body.hc .place, body.hc .tile, body.hc .row, body.hc .card, body.hc .setting { border: 3px solid #000 !important; }
-.top { background: var(--top); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: .6rem; position: sticky; top: 0; z-index: 2; }
-.brand { flex: 1; min-width: 0; }
+.top { background: var(--top); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: .6rem; position: sticky; top: 0; z-index: 2; flex-wrap: wrap; row-gap: 8px; }
+.brand { flex: 1 0 auto; min-width: 0; }
 .name { font-size: 20px; font-weight: 800; white-space: nowrap; line-height: 1.3; }
 .name span { font-weight: 600; margin-inline-start: 6px; }
 .tag { font-size: 14px; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tools { display: flex; gap: 6px; flex: none; }
+.tools { display: flex; gap: 6px; flex: none; margin-inline-start: auto; }
 body.big .top { position: static; }
 .tools button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; font-family: inherit; }
 main { flex: 1; width: 100%; max-width: 34rem; margin: 0 auto; padding: 1rem; display: flex; flex-direction: column; gap: .8rem; outline: none; }
@@ -44,6 +46,12 @@ p { font-size: 1rem; color: var(--muted); }
 .row2 { display: flex; gap: .6rem; } .row2 > * { flex: 1; }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .chip { min-height: 2.75rem; padding: .4rem .9rem; border-radius: 1.4rem; border: 2px solid var(--line); background: var(--card); font-weight: 700; font-size: .95rem; cursor: pointer; color: var(--ink); font-family: inherit; }
+#bLang { padding: 0 .6rem; font-size: 16px; white-space: nowrap; }
+.szrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: .5rem; }
+.szbtn { min-height: 4.4rem; padding: .4rem .3rem; border-radius: .9rem; border: 2px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; font-size: .9rem; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .15rem; }
+.szbtn .szA { line-height: 1; font-weight: 800; }
+.szbtn[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.szbtn:focus-visible { outline: 4px solid var(--focus, #ffbf47); outline-offset: 2px; }
 .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
 .search { width: 100%; font-size: 1.05rem; padding: .7rem .9rem; border: 2px solid var(--line); border-radius: .8rem; background: var(--card); color: var(--ink); font-family: inherit; }
 .place { width: 100%; text-align: start; background: var(--card); border-radius: .9rem; padding: .8rem; display: flex; flex-direction: column; gap: .4rem; border: 1px solid var(--cardline); cursor: pointer; font-family: inherit; color: var(--ink); }
@@ -114,6 +122,8 @@ body.dark .sos .btn { color: #ffb3b3; }
 .intro { font-size: 1.1rem; font-weight: 700; color: var(--ink); border: 3px solid var(--brand-ink); background: var(--soft); }
 .guide ol { padding-inline-start: 1.5rem; display: flex; flex-direction: column; gap: .35rem; }
 .guide li { color: var(--ink); }
+.guide li .btn { display: flex; margin-top: .4rem; width: 100%; }
+.place .pill { white-space: normal; max-width: 100%; text-align: start; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -148,7 +158,7 @@ const SIZES = [1, 1.18, 1.36, 1.6];
 
 const T = {
 en: {
-  tagline: 'Know before you go', langBtn: 'ع', langAria: 'التبديل إلى العربية', sizeAria: 'Make text bigger', setAria: 'Settings', speakAria: 'Read this screen aloud',
+  tagline: 'Know before you go', langBtn: 'العربية', langAria: 'التبديل إلى العربية', sizeAria: 'Make text bigger', setAria: 'Settings', speakAria: 'Read this screen aloud',
   back: '← Back', next: 'Next', myNeeds: '♡ My needs', myNeedsN: '♡ My needs ({0})', checkPlace: '＋ Check a place', all: 'All', checkWho: 'For volunteers who are at a place.', pilot: 'Tayseer is in its pilot. Real places will show here once volunteers in Al Dhafra check them in person. Until then, you can try it with the sample card or by checking a place yourself.',
   placesTitle: 'Places', noPlaces: 'No places here yet. Be the first to check one.', noMatch: 'No place matches your search.',
   sumNone: 'Tap "My needs" to see what matters to you first.', bestFirst: 'Best match for your needs is shown first.', searchLbl: 'Search places', searchPh: 'Search by name',
@@ -179,16 +189,16 @@ en: {
   noteTitle: 'Anything else people should know?', noteSub: 'Optional. For example: "Quiet before 5 pm" or "Ramp at the side door". Please do not write anyone\'s name or personal details.', save: 'Save the card',
   geoBtn: '📍 Add this place\'s location', geoSub: 'Only tap this while you are at the place. It lets visitors get directions.', geoWait: 'Finding the location…', geoOk: '✓ Location added', geoErr: 'Could not get the location. You can skip this.', geoRemove: 'Remove location',
   directions: '🧭 Get directions',
-  forYou: 'For you', everything: 'Access at a glance', everythingElse: 'Everything else', checkedBy: 'Checked {0} · {1}', note: 'Note',
-  disclaimer: 'Checked by volunteers. Places can change, so if something is important for you, check with the place before you go.', delCard: 'Delete this card', delAsk: 'Delete this card from this phone?', delYes: 'Yes, delete', delNo: 'No, keep it', deleted: 'Card deleted.',
+  forYou: 'For you', everything: 'Access at a glance', everythingElse: 'Everything else', checkedBy: 'Checked by {1} · {0}', by_vol: 'a volunteer', by_visitor: 'a visitor', by_staff: 'the place\'s staff', by_family: 'a family member', by_someone: 'someone', geoProof: '📍 The location was added at the place.', note: 'Note',
+  disclaimer: 'Cards are checked by people in the community. They are not an official certification. Places can change, so if something is important for you, check with the place before you go.', delCard: 'Delete this card', delAsk: 'Delete this card from this phone?', delYes: 'Yes, delete', delNo: 'No, keep it', deleted: 'Card deleted.',
   privTitle: 'Your privacy', priv1: 'Tayseer has no accounts and does not collect personal data.', priv2: 'Your needs and saved cards stay on your phone. You can delete your cards at any time.', priv3: 'A place\'s location is only saved when a checker taps "Add this place\'s location" while at the place.', priv4: 'Directions open in Google Maps only when you tap "Get directions". WhatsApp opens only when you tap "Share" or "Send on WhatsApp", and you choose who gets the message.',
   shareCard: 'Share card', match: 'Did this match what you found?', matchY: 'Yes, it matched', matchN: 'No, it was different', saveMine: 'Save to my places',
   sentTitle: 'Card saved', sentSub: 'It is saved on this phone. Share it so others can see it before they go.', viewCard: 'View the card',
-  setTitle: 'Make Tayseer work for you', setFirst: 'First, choose what makes the app easier for you. You can change this any time with the ⚙ button.', intro: 'Tayseer helps you find out, before you go, if a place works for your needs.', guideTitle: 'How to use Tayseer', g1: 'Tap "My needs" and pick what matters to you.', g2: 'Open a place to see what fits you.', g3: 'Use "Message the place" or "Show staff" when you need help.', setSub: 'Change these any time.',
+  setTitle: 'Make Tayseer work for you', setFirst: 'First, choose what makes the app easier for you. You can change this any time with the ⚙ button.', intro: 'Tayseer helps you find out, before you go, if a place works for your needs.', guideTitle: 'How to use Tayseer', watchDemo: '▶ Watch how it works (2 min)', watchSub: 'Short video with captions and no sound. The same steps are written on the "How Tayseer works" page.', g1btn: '♡ Pick my needs', g2btn: '📍 Open a place', vwTitle: 'The video in words', vw: ['First, choose what helps you use the app: language, text size, Easy Read, dark mode or high contrast. If your phone is in Arabic, the app opens in Arabic.', 'Tap "My needs" and pick what matters to you, or tap a shortcut like "Pregnant".', 'Places that fit your needs best show first. Open one.', 'At the top of the card you see your needs, marked Good for you, Check first or Not a good fit.', 'Each card says who checked it and when. Cards are checked by people in the community and are not an official certification.', 'Tap "Message the place" to ask about anything unknown or to ask for help, like someone to meet you or where to park. Tayseer writes the WhatsApp message for you.', 'Tap "Show staff" to show your needs in big text, in Arabic and English.', 'Every card has the emergency numbers: 998 for an ambulance and 999 for the police. "Send my location to someone" writes a WhatsApp message with where you are, and nothing is saved.', 'Volunteers tap "Check a place" and answer 11 one-tap questions.'], g1: 'Tap "My needs" and pick what matters to you.', g2: 'Open a place to see what fits you.', g3: 'Use "Message the place" or "Show staff" when you need help.', setSub: 'Change these any time.',
   sSize: 'Text size', sz0: 'Normal', sz1: 'Large', sz2: 'Larger', sz3: 'Largest',
   sTheme: 'Light or dark', thAuto: 'Same as my phone', thLight: 'Light', thDark: 'Dark',
   sHc: 'High contrast', sEasy: 'Easy Read', sEasySub: 'Bigger pictures, more space, fewer words.', on: 'On', off: 'Off',
-  sLang: 'Language', sSpeak: 'Read aloud', sSpeakSub: 'Tap 🔊 at the top to hear any screen.', skip: 'Skip for now', startApp: 'Start',
+  sLang: 'Language · <span lang="ar">اللغة</span>', sSpeak: 'Read aloud', sSpeakSub: 'Tap 🔊 at the top to hear any screen.', skip: 'Skip for now', startApp: 'Start',
   installTitle: 'Add Tayseer to your home screen', installSub: 'iPhone or iPad: tap Share, then "Add to Home Screen". Android: tap the ⋮ menu, then "Add to Home screen".',
   noVoice: 'This phone has no English voice. You can add one in your phone\'s accessibility settings, under text to speech.',
   howTitle: 'How Tayseer works', how1: 'Volunteers check a place in about one minute by answering 11 quick questions.', how2: 'Visitors choose what matters to them, without saying why, and see those answers first.', how3: 'Every card shows when it was checked, because places change. Noise and crowds change with the time of day.', how4: 'Your needs and your saved cards stay on your phone. Tayseer has no accounts and collects no personal data.',
@@ -200,15 +210,15 @@ en: {
   askBtn: '✉️ Message the place', msgTitle: 'Message the place', msgSub: 'Tayseer writes a WhatsApp message for you, and you choose who to send it to. You don\'t have to say why.',
   msgQs: 'Ask about', msgQsSub: 'These were marked "Check first" or "Not sure" on this card.', msgHelp: 'Ask for help (optional)',
   help_meet: 'Someone to meet me at the entrance', help_wheel: 'A wheelchair I can borrow', help_queue: 'Help so I don\'t wait in a long queue',
-  help_quiet: 'A quiet place to wait', help_seat: 'A seat while I wait', help_way: 'Help finding my way around',
+  help_quiet: 'A quiet place to wait', help_seat: 'A seat while I wait', help_way: 'Help finding my way around', help_park: 'Where to park, and how busy parking is right now',
   assistWhen: 'When are you coming? (optional)', sendHelp: 'Send on WhatsApp', assistErr: 'Please pick at least one thing.',
   askHello: 'Hello, I am planning to visit {0}{1}.', askTell: 'Could you please tell me:', askHelpLine: 'Could you please help me with:', askThanks: 'Thank you!', assistOn: ' on {0}',
   k_steps: 'Can I get in without steps or soft sand?', k_parking: 'Is there accessible parking close to the entrance?', k_toilet: 'Is there an accessible toilet?', k_family: 'Is there a baby changing or family room?', k_shade: 'Is there shade and places to sit?', k_priority: 'Are there priority seats or a priority queue?', k_calm: 'When is it usually calm, without loud music or flashing lights?', k_crowd: 'What is the least crowded time to visit?', k_quiet: 'Is there a quiet spot to take a break?', k_signs: 'Are the signs and exits easy to find?', k_help: 'Is there a help desk or a lost-child point?',
-  sosTitle: '🚑 In an emergency', sosText: 'Call 998 for an ambulance or 999 for the police.', call998: '📞 Call 998 (Ambulance)', call999: '📞 Call 999 (Police)',
-  how5: 'Show staff: one tap shows a big card in Arabic and English with what you need, so you do not have to explain.', how6: 'Message the place: Tayseer writes a WhatsApp message that asks about anything marked "Check first" or "Not sure", and can ask for help, like someone to meet you at the entrance.'
+  sosTitle: '🚑 In an emergency', sosText: 'Call 998 for an ambulance or 999 for the police.', call998: '📞 Call 998 (Ambulance)', call999: '📞 Call 999 (Police)', locBtn: '📍 Send my location to someone', locSub: 'Tayseer finds where you are and writes a WhatsApp message. You choose who gets it. Nothing is saved.', locWait: 'Finding your location…', locErr: 'Could not get your location. Check that location is allowed for your browser, then try again.', locSend: '💬 Open WhatsApp with my location', locMsg: 'I need help. This is where I am right now:', zoomTip: 'Zoom: you can zoom in with two fingers, and Tayseer follows your phone\'s text size. On iPhone you can also turn on Zoom or Hover Typing in Settings, Accessibility.',
+  how5: 'Show staff: one tap shows a big card in Arabic and English with what you need, so you do not have to explain.', how6: 'Message the place: Tayseer writes a WhatsApp message that asks about anything marked "Check first" or "Not sure", and can ask for help, like someone to meet you at the entrance or where to park and how busy it is right now.'
 },
 ar: {
-  tagline: 'اعرف قبل أن تذهب', langBtn: 'EN', langAria: 'Switch to English', sizeAria: 'تكبير الخط', setAria: 'الإعدادات', speakAria: 'قراءة هذه الشاشة بصوت عالٍ',
+  tagline: 'اعرف قبل أن تذهب', langBtn: 'English', langAria: 'Switch to English', sizeAria: 'تكبير الخط', setAria: 'الإعدادات', speakAria: 'قراءة هذه الشاشة بصوت عالٍ',
   back: 'رجوع →', next: 'التالي', myNeeds: '♡ احتياجاتي', myNeedsN: '♡ احتياجاتي ({0})', checkPlace: '＋ افحص مكاناً', all: 'الكل', checkWho: 'للمتطوعين الموجودين في المكان.', pilot: 'تيسير في مرحلة التجربة. ستظهر هنا أماكن حقيقية بعد أن يفحصها متطوعون في الظفرة بأنفسهم. حتى ذلك الحين، يمكنك تجربته ببطاقة المثال أو بفحص مكان بنفسك.',
   placesTitle: 'الأماكن', noPlaces: 'لا توجد أماكن هنا بعد. كن أول من يفحص مكاناً.', noMatch: 'لا يوجد مكان يطابق بحثك.',
   sumNone: 'اضغط "احتياجاتي" لترى ما يهمك أولاً.', bestFirst: 'الأماكن الأنسب لاحتياجاتك تظهر أولاً.', searchLbl: 'ابحث عن مكان', searchPh: 'ابحث بالاسم',
@@ -239,16 +249,16 @@ ar: {
   noteTitle: 'هل هناك شيء آخر يجب أن يعرفه الناس؟', noteSub: 'اختياري. مثلاً: "هادئ قبل الساعة 5 مساءً" أو "يوجد منحدر عند الباب الجانبي". يرجى عدم كتابة أسماء الأشخاص أو أي بيانات شخصية.', save: 'احفظ البطاقة',
   geoBtn: '📍 أضف موقع هذا المكان', geoSub: 'اضغط هنا فقط وأنت في المكان، ليتمكن الزوار من معرفة الطريق.', geoWait: 'جارٍ تحديد الموقع…', geoOk: '✓ تمت إضافة الموقع', geoErr: 'تعذّر تحديد الموقع. يمكنك تخطي هذه الخطوة.', geoRemove: 'إزالة الموقع',
   directions: '🧭 اعرف الطريق',
-  forYou: 'لك', everything: 'لمحة عن سهولة الوصول', everythingElse: 'كل شيء آخر', checkedBy: 'فُحص {0} · {1}', note: 'ملاحظة',
-  disclaimer: 'فحصها متطوعون. الأماكن قد تتغير، فإذا كان أمر ما مهماً لك، تأكد من المكان قبل الذهاب.', delCard: 'احذف هذه البطاقة', delAsk: 'هل تريد حذف هذه البطاقة من هذا الهاتف؟', delYes: 'نعم، احذفها', delNo: 'لا، أبقِها', deleted: 'تم حذف البطاقة.',
+  forYou: 'لك', everything: 'لمحة عن سهولة الوصول', everythingElse: 'كل شيء آخر', checkedBy: 'فحصها {1} · {0}', by_vol: 'متطوع', by_visitor: 'زائر', by_staff: 'موظفو المكان', by_family: 'أحد أفراد العائلة', by_someone: 'شخص', geoProof: '📍 أُضيف الموقع من داخل المكان.', note: 'ملاحظة',
+  disclaimer: 'يفحص البطاقات أشخاص من المجتمع، وهي ليست شهادة رسمية. الأماكن قد تتغير، فإذا كان أمر ما مهماً لك، تأكد من المكان قبل الذهاب.', delCard: 'احذف هذه البطاقة', delAsk: 'هل تريد حذف هذه البطاقة من هذا الهاتف؟', delYes: 'نعم، احذفها', delNo: 'لا، أبقِها', deleted: 'تم حذف البطاقة.',
   privTitle: 'خصوصيتك', priv1: 'لا توجد حسابات في تيسير، ولا يجمع أي بيانات شخصية.', priv2: 'احتياجاتك وبطاقاتك المحفوظة تبقى على هاتفك، ويمكنك حذف بطاقاتك في أي وقت.', priv3: 'يُحفظ موقع المكان فقط عندما يضغط المدقق "أضف موقع هذا المكان" وهو في المكان.', priv4: 'تُفتح الاتجاهات في خرائط Google فقط عندما تضغط "اعرف الطريق"، ويُفتح واتساب فقط عندما تضغط "شارك" أو "أرسل عبر واتساب"، وأنت تختار من يستلم الرسالة.',
   shareCard: 'شارك البطاقة', match: 'هل تطابقت مع ما وجدته؟', matchY: 'نعم، تطابقت', matchN: 'لا، كانت مختلفة', saveMine: 'احفظ في أماكني',
   sentTitle: 'تم حفظ البطاقة', sentSub: 'البطاقة محفوظة على هذا الهاتف. شاركها ليراها الآخرون قبل أن يذهبوا.', viewCard: 'اعرض البطاقة',
-  setTitle: 'اجعل تيسير مناسباً لك', setFirst: 'أولاً، اختر ما يجعل التطبيق أسهل لك. يمكنك التغيير في أي وقت من زر ⚙.', intro: 'يساعدك تيسير على معرفة ما إذا كان المكان مناسباً لاحتياجاتك قبل أن تذهب.', guideTitle: 'كيف تستخدم تيسير', g1: 'اضغط "احتياجاتي" واختر ما يهمك.', g2: 'افتح مكاناً لترى ما يناسبك.', g3: 'استخدم "راسل المكان" أو "أرِ الموظفين" عندما تحتاج إلى مساعدة.', setSub: 'يمكنك تغيير هذه الإعدادات في أي وقت.',
+  setTitle: 'اجعل تيسير مناسباً لك', setFirst: 'أولاً، اختر ما يجعل التطبيق أسهل لك. يمكنك التغيير في أي وقت من زر ⚙.', intro: 'يساعدك تيسير على معرفة ما إذا كان المكان مناسباً لاحتياجاتك قبل أن تذهب.', guideTitle: 'كيف تستخدم تيسير', watchDemo: '▶ شاهد كيف يعمل (دقيقتان)', watchSub: 'فيديو قصير مع نص مكتوب بالعربية وبدون صوت. نفس الخطوات مكتوبة في صفحة "كيف يعمل تيسير".', g1btn: '♡ اختر احتياجاتي', g2btn: '📍 افتح مكاناً', vwTitle: 'الفيديو بالكلمات', vw: ['أولاً، اختر ما يساعدك على استخدام التطبيق: اللغة وحجم النص والقراءة السهلة والوضع الداكن والتباين العالي. إذا كان هاتفك بالعربية، يفتح التطبيق بالعربية.', 'اضغط "احتياجاتي" واختر ما يهمك، أو اضغط اختصاراً مثل "حامل".', 'الأماكن الأنسب لاحتياجاتك تظهر أولاً. افتح واحداً منها.', 'في أعلى البطاقة ترى احتياجاتك، ومكتوب بجانبها: مناسب لك، أو تأكد أولاً، أو غير مناسب.', 'كل بطاقة توضح من فحصها ومتى. يفحص البطاقات أشخاص من المجتمع، وهي ليست شهادة رسمية.', 'اضغط "راسل المكان" لتسأل عن أي شيء غير معروف أو لتطلب المساعدة، مثل شخص يستقبلك أو أين تركن السيارة. يكتب تيسير رسالة الواتساب لك.', 'اضغط "أرِ الموظفين" لتعرض احتياجاتك بخط كبير بالعربية والإنجليزية.', 'في كل بطاقة أرقام الطوارئ: 998 للإسعاف و999 للشرطة. و"أرسل موقعي إلى شخص ما" يكتب رسالة واتساب فيها مكانك، ولا يُحفظ أي شيء.', 'يضغط المتطوعون "افحص مكاناً" ويجيبون عن 11 سؤالاً بضغطة واحدة.'], g1: 'اضغط "احتياجاتي" واختر ما يهمك.', g2: 'افتح مكاناً لترى ما يناسبك.', g3: 'استخدم "راسل المكان" أو "أرِ الموظفين" عندما تحتاج إلى مساعدة.', setSub: 'يمكنك تغيير هذه الإعدادات في أي وقت.',
   sSize: 'حجم الخط', sz0: 'عادي', sz1: 'كبير', sz2: 'أكبر', sz3: 'الأكبر',
   sTheme: 'فاتح أو داكن', thAuto: 'مثل هاتفي', thLight: 'فاتح', thDark: 'داكن',
   sHc: 'تباين عالٍ', sEasy: 'قراءة سهلة', sEasySub: 'صور أكبر، ومسافات أوسع، وكلمات أقل.', on: 'تشغيل', off: 'إيقاف',
-  sLang: 'اللغة', sSpeak: 'القراءة بصوت عالٍ', sSpeakSub: 'اضغط 🔊 في الأعلى لسماع أي شاشة.', skip: 'تخطَّ الآن', startApp: 'ابدأ',
+  sLang: 'اللغة · <span lang="en">Language</span>', sSpeak: 'القراءة بصوت عالٍ', sSpeakSub: 'اضغط 🔊 في الأعلى لسماع أي شاشة.', skip: 'تخطَّ الآن', startApp: 'ابدأ',
   installTitle: 'أضف تيسير إلى شاشتك الرئيسية', installSub: 'آيفون أو آيباد: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية". أندرويد: اضغط القائمة ⋮ ثم "إضافة إلى الشاشة الرئيسية".',
   noVoice: 'لا يوجد صوت عربي على هذا الهاتف. يمكنك إضافته من إعدادات إمكانية الوصول في هاتفك، ضمن تحويل النص إلى كلام.',
   howTitle: 'كيف يعمل تيسير', how1: 'يفحص المتطوعون المكان في دقيقة تقريباً بالإجابة عن 11 سؤالاً سريعاً.', how2: 'يختار الزوار ما يهمهم دون ذكر السبب، ويرون هذه الإجابات أولاً.', how3: 'تُظهر كل بطاقة وقت الفحص لأن الأماكن تتغير، والضجيج والزحام يتغيران حسب الوقت.', how4: 'احتياجاتك وبطاقاتك المحفوظة تبقى على هاتفك. لا حسابات في تيسير ولا يجمع أي بيانات شخصية.',
@@ -260,21 +270,34 @@ ar: {
   askBtn: '✉️ راسل المكان', msgTitle: 'راسل المكان', msgSub: 'يكتب تيسير رسالة واتساب لك، وأنت تختار لمن ترسلها. لا داعي لذكر السبب.',
   msgQs: 'اسأل عن', msgQsSub: 'هذه الأشياء مكتوب عليها "تأكد أولاً" أو "لست متأكداً" في هذه البطاقة.', msgHelp: 'اطلب المساعدة (اختياري)',
   help_meet: 'شخص يستقبلني عند المدخل', help_wheel: 'كرسي متحرك أستعيره', help_queue: 'مساعدة حتى لا أنتظر في طابور طويل',
-  help_quiet: 'مكان هادئ للانتظار', help_seat: 'مقعد أثناء الانتظار', help_way: 'مساعدة في معرفة الطريق داخل المكان',
+  help_quiet: 'مكان هادئ للانتظار', help_seat: 'مقعد أثناء الانتظار', help_way: 'مساعدة في معرفة الطريق داخل المكان', help_park: 'أين أركن السيارة، وهل المواقف مزدحمة الآن',
   assistWhen: 'متى ستأتي؟ (اختياري)', sendHelp: 'أرسل عبر واتساب', assistErr: 'يرجى اختيار شيء واحد على الأقل.',
   askHello: 'مرحباً، أخطط لزيارة {0}{1}.', askTell: 'هل يمكنكم إخباري:', askHelpLine: 'هل يمكنكم مساعدتي في:', askThanks: 'شكراً لكم!', assistOn: ' يوم {0}',
   k_steps: 'هل يمكن الدخول بدون درج أو رمل ناعم؟', k_parking: 'هل يوجد موقف مهيأ قريب من المدخل؟', k_toilet: 'هل توجد دورة مياه مهيأة؟', k_family: 'هل توجد غرفة لتغيير الأطفال أو غرفة عائلية؟', k_shade: 'هل يوجد ظل وأماكن للجلوس؟', k_priority: 'هل توجد مقاعد أولوية أو طابور أولوية؟', k_calm: 'متى يكون المكان هادئاً عادةً، بدون موسيقى عالية أو أضواء وامضة؟', k_crowd: 'ما أقل وقت ازدحاماً للزيارة؟', k_quiet: 'هل يوجد مكان هادئ للاستراحة؟', k_signs: 'هل من السهل إيجاد اللافتات والمخارج؟', k_help: 'هل يوجد مكتب مساعدة أو نقطة للأطفال التائهين؟',
-  sosTitle: '🚑 في حالات الطوارئ', sosText: 'اتصل على 998 للإسعاف أو 999 للشرطة.', call998: '📞 اتصل 998 (الإسعاف)', call999: '📞 اتصل 999 (الشرطة)',
-  how5: 'أرِ الموظفين: بضغطة واحدة تظهر بطاقة كبيرة بالعربية والإنجليزية فيها ما تحتاجه، فلا تحتاج إلى الشرح.', how6: 'راسل المكان: يكتب تيسير رسالة واتساب تسأل عن أي شيء مكتوب عليه "تأكد أولاً" أو "لست متأكداً"، ويمكنها طلب المساعدة، مثل شخص يستقبلك عند المدخل.'
+  sosTitle: '🚑 في حالات الطوارئ', sosText: 'اتصل على 998 للإسعاف أو 999 للشرطة.', call998: '📞 اتصل 998 (الإسعاف)', call999: '📞 اتصل 999 (الشرطة)', locBtn: '📍 أرسل موقعي إلى شخص ما', locSub: 'يحدد تيسير مكانك ويكتب رسالة واتساب، وأنت تختار من يستلمها. لا يُحفظ أي شيء.', locWait: 'جارٍ تحديد موقعك…', locErr: 'تعذّر تحديد موقعك. تأكد أن الموقع مسموح للمتصفح، ثم حاول مرة أخرى.', locSend: '💬 افتح واتساب مع موقعي', locMsg: 'أحتاج إلى مساعدة. هذا مكاني الآن:', zoomTip: 'التكبير: يمكنك التكبير بإصبعين، ويتبع تيسير حجم النص في هاتفك. وفي الآيفون يمكنك أيضاً استخدام أدوات التكبير في الإعدادات، تسهيلات الاستخدام.',
+  how5: 'أرِ الموظفين: بضغطة واحدة تظهر بطاقة كبيرة بالعربية والإنجليزية فيها ما تحتاجه، فلا تحتاج إلى الشرح.', how6: 'راسل المكان: يكتب تيسير رسالة واتساب تسأل عن أي شيء مكتوب عليه "تأكد أولاً" أو "لست متأكداً"، ويمكنها طلب المساعدة، مثل شخص يستقبلك عند المدخل، أو أين تركن السيارة وهل المواقف مزدحمة الآن.'
 }};
 const STAFF = {
   en: { head: 'Please help me with:', time: 'I may need a little extra time.', thanks: 'Thank you.', steps: 'A way in without steps', parking: 'Parking close to the entrance', toilet: 'An accessible toilet', family: 'A baby changing or family room', shade: 'A place to sit and rest', priority: 'A priority seat or queue', calm: 'Somewhere with calm sound and light', crowd: 'Somewhere less crowded', quiet: 'A quiet spot to take a break', signs: 'Help finding the way and the exits', help: 'Where is the help desk or lost-child point?' },
   ar: { head: 'أرجو مساعدتي في:', time: 'قد أحتاج إلى وقت إضافي قليلاً.', thanks: 'شكراً لتفهمكم.', steps: 'مدخل بدون درج', parking: 'موقف قريب من المدخل', toilet: 'دورة مياه مهيأة', family: 'غرفة لتغيير الأطفال أو غرفة عائلية', shade: 'مكان للجلوس والراحة', priority: 'مقعد أو طابور أولوية', calm: 'مكان صوته وإضاءته هادئان', crowd: 'مكان أقل ازدحاماً', quiet: 'مكان هادئ لأستريح فيه', signs: 'المساعدة في إيجاد الطريق والمخارج', help: 'أين مكتب المساعدة أو نقطة الأطفال التائهين؟' }
 };
 
-const prefs = Object.assign({ lang: 'en', size: 0, hc: false, theme: 'auto', easy: false, seen: false }, load('prefs', {}));
-let myNeeds = load('needs', []).filter(k => NEEDS.includes(k));
-let mine = load('mine', []);
+function arr(v) { return Array.isArray(v) ? v : []; }
+function cleanCard(c) {
+  if (!c || typeof c !== 'object' || typeof c.name !== 'string' || !c.name.trim() || c.id == null) return null;
+  const a = (c.ans && typeof c.ans === 'object') ? c.ans : {}, ans = {};
+  NEEDS.forEach(k => { ans[k] = 'ypnu'.includes(a[k]) && a[k] ? a[k] : 'u'; });
+  return { id: String(c.id), sample: c.sample === true, name: c.name.slice(0, 80), area: AREAS.includes(c.area) ? c.area : 'other', type: TYPES.includes(c.type) ? c.type : '', role: ROLES.includes(c.role) ? c.role : '', date: (c.date && !isNaN(Date.parse(c.date))) ? c.date : new Date(0).toISOString(), ans, note: typeof c.note === 'string' ? c.note.slice(0, 200) : '', geo: validGeo(c.geo) ? c.geo : null };
+}
+function cleanCards(v) { return arr(v).map(cleanCard).filter(Boolean); }
+const prefs = Object.assign({ lang: (() => { try { return load('prefs', null) ? 'en' : ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'; } catch (e) { return 'en'; } })(), size: 0, hc: false, theme: 'auto', easy: false, seen: false }, (() => { const v = load('prefs', {}); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; })());
+if (!['en', 'ar'].includes(prefs.lang)) prefs.lang = 'en';
+if (![0, 1, 2, 3].includes(prefs.size)) prefs.size = 0;
+if (!['auto', 'light', 'dark'].includes(prefs.theme)) prefs.theme = 'auto';
+prefs.hc = prefs.hc === true; prefs.easy = prefs.easy === true; prefs.seen = prefs.seen === true;
+let myNeeds = arr(load('needs', [])).filter(k => NEEDS.includes(k));
+let mySC = arr(load('sc', [])).filter(k => k in SHORTCUTS && SHORTCUTS[k].every(n => myNeeds.includes(n)));
+let mine = cleanCards(load('mine', []));
 let repo = [];
 function t(k, ...a) { let s = (T[prefs.lang] && T[prefs.lang][k]) || T.en[k] || k; a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -290,7 +313,7 @@ function decodeCard(s) {
   try { const j = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); const ans = {}; NEEDS.forEach((k, i) => { const v = (j.x || '')[i]; ans[k] = 'ypnu'.includes(v) ? v : 'u'; });
     if (!j.n || typeof j.n !== 'string') return null;
     const g = Array.isArray(j.g) ? j.g.map(Number) : null;
-    return { id: String(j.i || Date.now()), name: j.n.slice(0, 80), area: AREAS.includes(j.a) ? j.a : 'other', type: TYPES.includes(j.t) ? j.t : '', role: ROLES.includes(j.r) ? j.r : '', date: j.d || new Date().toISOString(), ans, note: String(j.o || '').slice(0, 200), geo: validGeo(g) ? g : null };
+    return { id: String(j.i || Date.now()), name: j.n.slice(0, 80), area: AREAS.includes(j.a) ? j.a : 'other', type: TYPES.includes(j.t) ? j.t : '', role: ROLES.includes(j.r) ? j.r : '', date: (j.d && !isNaN(Date.parse(j.d))) ? j.d : new Date().toISOString(), ans, note: String(j.o || '').slice(0, 200), geo: validGeo(g) ? g : null };
   } catch (e) { return null; }
 }
 function score(c) { return myNeeds.reduce((s, k) => s + SCORE[c.ans[k] || 'u'], 0); }
@@ -337,14 +360,16 @@ function listHTML() {
 }
 
 function askList(c) { return (myNeeds.length ? myNeeds : NEEDS).filter(k => ['u', 'p'].includes(c.ans[k] || 'u')); }
-const HELP = ['meet', 'wheel', 'queue', 'quiet', 'seat', 'way'];
-const HELP_ICON = { meet: '🙋', wheel: '🦽', queue: '⏩', quiet: '🌿', seat: '💺', way: '🧭' };
+const HELP = ['meet', 'park', 'wheel', 'queue', 'quiet', 'seat', 'way'];
+const HELP_ICON = { meet: '🙋', wheel: '🦽', queue: '⏩', quiet: '🌿', seat: '💺', way: '🧭', park: '🅿️' };
 let msg = { q: [], h: [], when: '' };
-function sosBox() { return `<div class="setting sos"><p>${t('sosTitle')}: ${t('sosText')}</p><div class="row2"><a class="btn small" href="tel:998">${t('call998')}</a><a class="btn small" href="tel:999">${t('call999')}</a></div></div>`; }
+function demoBtn(sub = true) { return `<a class="btn ghost small" href="${prefs.lang === 'ar' ? 'tayseer-demo-ar.mp4' : 'tayseer-demo.mp4'}" target="_blank" rel="noopener">${t('watchDemo')}</a>${sub ? `<p class="hide-easy" style="font-size:.9rem">${t('watchSub')}</p>` : ''}`; }
+function sosBox() { return `<div class="setting sos"><p>${t('sosTitle')}: ${t('sosText')}</p><div class="row2"><a class="btn small" href="tel:998">${t('call998')}</a><a class="btn small" href="tel:999">${t('call999')}</a></div><button class="btn ghost small" type="button" id="sosLoc">${t('locBtn')}</button><p class="hide-easy" style="font-weight:400;font-size:.9rem">${t('locSub')}</p><p id="sosLocMsg" role="status" style="font-weight:400"></p></div>`; }
 const screens = {
   places() {
     const cards = allCards();
     const areasHere = AREAS.filter(a => cards.some(c => c.area === a));
+    if (areaFilter !== 'all' && !areasHere.includes(areaFilter)) areaFilter = 'all';
     const chips = [`<button class="chip" type="button" data-area="all" aria-pressed="${areaFilter === 'all'}">${t('all')}</button>`]
       .concat(areasHere.map(a => `<button class="chip" type="button" data-area="${a}" aria-pressed="${areaFilter === a}">${t(a)}</button>`)).join('');
     return `<div class="row2"><button class="btn ghost small" type="button" data-go="needs">${myNeeds.length ? t('myNeedsN', myNeeds.length) : t('myNeeds')}</button>
@@ -352,7 +377,7 @@ const screens = {
       <p id="checkWho" class="hide-easy" style="font-size:.9rem;text-align:end">${t('checkWho')}</p>
       ${myNeeds.length ? `<button class="btn ghost small" type="button" id="openStaff">${t('staffBtn')}</button>` : ''}
       <h2>${t('placesTitle')}</h2>
-      ${myNeeds.length ? `<p>${t('bestFirst')}</p>` : `<div class="setting guide"><p class="lbl">${t('guideTitle')}</p><ol><li>${t('g1')}</li><li>${t('g2')}</li><li>${t('g3')}</li></ol></div>`}
+      ${myNeeds.length ? `<p>${t('bestFirst')}</p>` : `<div class="setting guide"><p class="lbl">${t('guideTitle')}</p><ol><li>${ic('♡')} ${t('g1')}<button class="btn ghost small" type="button" data-go="needs">${t('g1btn')}</button></li><li>${ic('📍')} ${t('g2')}${cards.length ? `<button class="btn ghost small" type="button" id="guideOpen">${t('g2btn')}</button>` : ''}</li><li>${ic('✉️')} ${ic('🙋')} ${t('g3')}</li></ol>${demoBtn()}</div>`}
       <label class="sr" for="iSearch">${t('searchLbl')}</label>
       <input class="search" type="search" id="iSearch" placeholder="🔍 ${t('searchPh')}" value="${esc(query)}" autocomplete="off">
       <div class="chips" role="group">${chips}</div>
@@ -363,7 +388,7 @@ const screens = {
   needs() {
     const tiles = NEEDS.map(k => { const on = myNeeds.includes(k);
       return `<button class="tile" type="button" data-need="${k}" aria-pressed="${on}"><span class="ic" aria-hidden="true">${ICON[k]}</span><span>${t('n_' + k)}${on ? `<br><span class="picked">${t('picked')}</span>` : ''}</span></button>`; }).join('');
-    const sc = Object.keys(SHORTCUTS).map(k => `<button class="chip" type="button" data-sc="${k}" aria-pressed="${SHORTCUTS[k].every(n => myNeeds.includes(n))}">${ic(SC_ICON[k])} ${t('sc_' + k)}</button>`).join('');
+    const sc = Object.keys(SHORTCUTS).map(k => `<button class="chip" type="button" data-sc="${k}" aria-pressed="${mySC.includes(k)}">${ic(SC_ICON[k])} ${t('sc_' + k)}</button>`).join('');
     return `${back('places')}<h2>${t('needsTitle')}</h2><p>${t('needsSub')}</p>
       <p class="lbl">${t('scTitle')}</p><div class="chips" role="group">${sc}</div><p class="hide-easy" style="font-size:.9rem">${t('scSub')}</p>
       <div class="tiles" role="group">${tiles}</div>
@@ -393,7 +418,7 @@ const screens = {
     const voice = 'speechSynthesis' in window ? `<div class="setting"><p class="lbl">${ic('🔊')} ${t('sSpeak')}</p><p>${t('sSpeakSub')}</p></div>` : '';
     return `${firstRun ? `<p class="setting intro">${t('intro')}</p>` : back(returnTo)}<h2>${t('setTitle')}</h2><p>${firstRun ? t('setFirst') : t('setSub')}</p>
       <div class="setting"><p class="lbl">${t('sLang')}</p>${choiceRow('lang', [['en', 'English'], ['ar', 'العربية']], prefs.lang)}</div>
-      <div class="setting"><p class="lbl">${t('sSize')}</p>${choiceRow('size', [[0, t('sz0')], [1, t('sz1')], [2, t('sz2')], [3, t('sz3')]], prefs.size)}</div>
+      <div class="setting"><p class="lbl">${t('sSize')}</p><div class="szrow" role="group">${[0, 1, 2, 3].map(i => `<button class="szbtn" type="button" data-pref="size" data-val="${i}" aria-pressed="${prefs.size === i}"><span class="szA" aria-hidden="true" style="font-size:${Math.round(18 * SIZES[i])}px">${prefs.lang === 'ar' ? 'أ' : 'A'}</span><span>${prefs.size === i ? '✓\u00a0' : ''}${t('sz' + i)}</span></button>`).join('')}</div></div>
       <div class="setting"><p class="lbl">${t('sEasy')}</p><p>${t('sEasySub')}</p>${choiceRow('easy', [[false, t('off')], [true, t('on')]], prefs.easy)}</div>
       <div class="setting"><p class="lbl">${t('sTheme')}</p>${choiceRow('theme', [['auto', t('thAuto')], ['light', t('thLight')], ['dark', t('thDark')]], prefs.theme)}</div>
       <div class="setting"><p class="lbl">${t('sHc')}</p>${choiceRow('hc', [[false, t('off')], [true, t('on')]], prefs.hc)}</div>
@@ -445,7 +470,7 @@ const screens = {
       <h2>${esc(dn(c))}</h2>
       ${c.sample ? `<p class="pill sample" style="white-space:normal">${t('sampleNote')}</p>` : ''}
       <p class="meta" style="font-size:.95rem">${t(c.area)}${c.type ? ' · ' + t(c.type) : ''}</p>
-      <p>${t('checkedBy', when(c.date), c.role ? t(c.role) : t('someone'))}${days > 90 ? ' ⚠ ' + t('old') : ''}</p>
+      ${c.sample ? '' : `<p>${t('checkedBy', when(c.date), t('by_' + (ROLES.includes(c.role) ? c.role : 'someone')))}${days > 90 ? ' ⚠ ' + t('old') : ''}</p>`}${!c.sample && validGeo(c.geo) ? `<p class="meta" style="font-size:.95rem">${t('geoProof')}</p>` : ''}
       ${forYou}
       ${rest.length ? `<h3>${myNeeds.length ? t('everythingElse') : t('everything')}</h3>${rest.map(k => row(k, false)).join('')}` : ''}
       ${c.note ? `<div class="card"><b>${t('note')}:</b> <span>${esc(c.note)}</span></div>` : ''}
@@ -468,10 +493,11 @@ const screens = {
       <button class="btn ghost" type="button" data-go="card">${t('viewCard')}</button></div>`;
   },
   how() {
-    return `${back('places')}<h2>${t('howTitle')}</h2>
+    return `${back('places')}<h2>${t('howTitle')}</h2>${demoBtn(false)}<div class="setting guide"><h3>${t('vwTitle')}</h3><ol>${T[prefs.lang].vw.map(x => `<li>${x}</li>`).join('')}</ol></div>
       <div class="card"><p>${t('how1')}</p><br><p>${t('how2')}</p><br><p>${t('how3')}</p><br><p>${t('how5')}</p><br><p>${t('how6')}</p></div>
       <div class="setting"><p class="lbl">${ic('🔒')} ${t('privTitle')}</p><p>${t('priv1')}</p><p>${t('priv2')}</p><p>${t('priv3')}</p><p>${t('priv4')}</p></div>
       <p class="disclaimer">${t('disclaimer')}</p>
+      <div class="setting"><p>${t('zoomTip')}</p></div>
       <div class="setting"><p class="lbl">${ic('📲')} ${t('installTitle')}</p><p>${t('installSub')}</p></div>`;
   }
 };
@@ -488,7 +514,7 @@ function hideToast() { clearTimeout(toastTimer); const box = document.getElement
 
 function shareCard(c) {
   const sum = NEEDS.map(k => (c.ans[k] === 'y' ? '✓' : c.ans[k] === 'p' ? '~' : c.ans[k] === 'n' ? '✗' : '?') + ' ' + t('n_' + k)).join('\n');
-  const txt = t('shareText', c.name, t(c.area), when(c.date), sum, linkFor(c));
+  const txt = t('shareText', dn(c), t(c.area), when(c.date), sum, linkFor(c));
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
@@ -505,13 +531,18 @@ function wire() {
   wireList();
   main.querySelectorAll('[data-area]').forEach(b => b.onclick = () => { areaFilter = b.dataset.area; render('places'); main.querySelector(`[data-area="${areaFilter}"]`).focus(); });
   main.querySelectorAll('[data-need]').forEach(b => b.onclick = () => {
-    const k = b.dataset.need; myNeeds = myNeeds.includes(k) ? myNeeds.filter(x => x !== k) : NEEDS.filter(x => x === k || myNeeds.includes(x));
+    const k = b.dataset.need, on = myNeeds.includes(k); myNeeds = on ? myNeeds.filter(x => x !== k) : NEEDS.filter(x => x === k || myNeeds.includes(x));
+    if (on) { mySC = mySC.filter(sc => !SHORTCUTS[sc].includes(k)); store('sc', mySC); }
     store('needs', myNeeds); render('needs'); main.querySelector(`[data-need="${k}"]`).focus();
   });
   main.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => {
-    const set = SHORTCUTS[b.dataset.sc], all = set.every(n => myNeeds.includes(n));
-    myNeeds = all ? myNeeds.filter(n => !set.includes(n)) : NEEDS.filter(n => myNeeds.includes(n) || set.includes(n));
-    store('needs', myNeeds); render('needs'); main.querySelector(`[data-sc="${b.dataset.sc}"]`).focus();
+    const sc = b.dataset.sc, set = SHORTCUTS[sc];
+    if (mySC.includes(sc)) {
+      mySC = mySC.filter(x => x !== sc);
+      const keep = new Set(mySC.flatMap(x => SHORTCUTS[x]));
+      myNeeds = myNeeds.filter(n => !set.includes(n) || keep.has(n));
+    } else { mySC = mySC.concat([sc]); myNeeds = NEEDS.filter(n => myNeeds.includes(n) || set.includes(n)); }
+    store('sc', mySC); store('needs', myNeeds); render('needs'); main.querySelector(`[data-sc="${b.dataset.sc}"]`).focus();
   });
   main.querySelectorAll('[data-pref]').forEach(b => b.onclick = () => {
     const k = b.dataset.pref, v = b.dataset.val;
@@ -536,7 +567,7 @@ function wire() {
   main.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
     const k = NEEDS[qi], prevVal = draft.ans[k], atQ = qi, val = b.dataset.ans;
     draft.ans[k] = val;
-    const undo = () => { if (prevVal === undefined) delete draft.ans[k]; else draft.ans[k] = prevVal; qi = atQ; render('question'); };
+    const undo = () => { keepDraft(); if (prevVal === undefined) delete draft.ans[k]; else draft.ans[k] = prevVal; qi = atQ; render('question'); };
     if (qi < NEEDS.length - 1) { qi++; render('question'); } else render('note');
     showToast(t('savedAns', t(ANS[val])), undo);
   });
@@ -548,6 +579,18 @@ function wire() {
     navigator.geolocation.getCurrentPosition(p => { draft.geo = [+p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5)]; render('note'); },
       () => { const m = document.getElementById('geoMsg'); if (m) m.textContent = t('geoErr'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
   });
+  on('sosLoc', () => {
+    const m = document.getElementById('sosLocMsg');
+    if (!('geolocation' in navigator)) { m.textContent = t('locErr'); return; }
+    m.textContent = t('locWait');
+    navigator.geolocation.getCurrentPosition(p => {
+      const box = document.getElementById('sosLocMsg'); if (!box) return;
+      const g = [+p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5)];
+      const text = t('locMsg') + '\nhttps://www.google.com/maps/search/?api=1&query=' + g[0] + ',' + g[1];
+      box.innerHTML = `<a class="btn small" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${t('locSend')}</a>`;
+      const a = box.querySelector('a'); if (a) a.focus();
+    }, () => { const box = document.getElementById('sosLocMsg'); if (box) box.textContent = t('locErr'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  });
   on('geoDel', () => { draft.note = document.getElementById('iNote').value; draft.geo = null; render('note'); });
   on('saveCard', () => {
     draft.note = document.getElementById('iNote').value.trim().slice(0, 200);
@@ -558,6 +601,7 @@ function wire() {
   });
   on('shareCard', () => shareCard(cur));
   on('openStaff', () => { staffFrom = view; render('staff'); });
+  on('guideOpen', () => { cur = allCards()[0]; askDelete = false; if (cur) render('card'); });
   const keepWhen = () => { const w = document.getElementById('iWhen'); if (w) msg.when = w.value; };
   main.querySelectorAll('[data-mq], [data-mh]').forEach(b => b.onclick = () => {
     keepWhen(); const list = b.dataset.mq ? 'q' : 'h', k = b.dataset.mq || b.dataset.mh, attr = b.dataset.mq ? 'data-mq' : 'data-mh';
@@ -578,7 +622,7 @@ function wire() {
   on('delYes', () => { askDelete = false; mine = mine.filter(m => m.id !== cur.id); store('mine', mine); cur = null; render('places'); showToast(t('deleted')); });
   on('saveMine', () => { if (cur && !mine.some(m => m.id === cur.id)) { mine.push(cur); store('mine', mine); } render('card'); });
   main.querySelectorAll('[data-match]').forEach(b => b.onclick = () => {
-    const txt = t('matchText', cur.name + ' (' + when(cur.date) + ')', b.dataset.match === 'y' ? t('matchY') : t('matchN'));
+    const txt = t('matchText', dn(cur) + ' (' + when(cur.date) + ')', b.dataset.match === 'y' ? t('matchY') : t('matchN'));
     window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
   });
 }
@@ -598,7 +642,7 @@ function applyPrefs() {
   document.body.classList.toggle('big', (prefs.size || 0) >= 2);
   document.getElementById('tag').textContent = t('tagline');
   document.getElementById('foot').textContent = t('foot');
-  const bl = document.getElementById('bLang'); bl.textContent = t('langBtn'); bl.setAttribute('aria-label', t('langBtn') + ' ' + t('langAria'));
+  const bl = document.getElementById('bLang'); bl.textContent = t('langBtn'); bl.lang = prefs.lang === 'en' ? 'ar' : 'en'; bl.setAttribute('aria-label', t('langAria'));
   document.getElementById('bSize').setAttribute('aria-label', 'A+ ' + t('sizeAria'));
   document.getElementById('bSet').setAttribute('aria-label', t('setAria'));
   const bs = document.getElementById('bSpeak'); bs.setAttribute('aria-label', t('speakAria'));
@@ -631,7 +675,7 @@ function boot() {
   if (!prefs.seen) { firstRun = true; return render('settings'); }
   render('places');
 }
-fetch('cards.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { repo = (j && Array.isArray(j.cards)) ? j.cards : SAMPLE; }).catch(() => { repo = SAMPLE; }).finally(boot);
+fetch('cards.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { repo = (j && Array.isArray(j.cards)) ? cleanCards(j.cards) : SAMPLE; }).catch(() => { repo = SAMPLE; }).finally(boot);
 window.addEventListener('hashchange', boot);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>

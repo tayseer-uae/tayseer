@@ -2,6 +2,32 @@
   "about": "Tayseer place cards. Add a new card by pasting it into the cards list. Cards marked sample are examples, not real checks.",
   "cards": [
     {
+      "id": "cmxul1o5r6zvs",
+      "name": "Liwa village",
+      "area": "liwa",
+      "type": "festival",
+      "role": "visitor",
+      "date": "2026-12-19T15:47:18.905Z",
+      "ans": {
+        "steps": "y",
+        "parking": "y",
+        "toilet": "y",
+        "family": "n",
+        "shade": "y",
+        "priority": "y",
+        "calm": "n",
+        "crowd": "n",
+        "quiet": "n",
+        "signs": "y",
+        "help": "y"
+      },
+      "note": "Quiet before 4pm, extremely crowded, most accessibility amenities are available and staff is supporting",
+      "geo": [
+        22.97321,
+        53.76599
+      ]
+    },
+    {
       "id": "sample-1",
       "sample": true,
       "name": "Sample card",
