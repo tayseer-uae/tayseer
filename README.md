@@ -124,7 +124,11 @@ Both testers finished a full check and saved a card. On the iPad, the tester tap
 
 ### Second round (19 December 2026)
 
-_To be added after testing._
+For this round, testers used the app on their own phones, wherever they were, and replied to us by message.
+
+- Tester 3, a friend who plans family trips with his grandmother, used it on an iPhone 17. He said it was a bit confusing at the start and took him about 2 minutes to figure out, and suggested clearer instructions. He said he would use it when planning family trips with his grandma.
+
+What we changed: we added one line on the first screen that explains what Tayseer is for, and a short "How to use Tayseer" guide with 3 steps on the Places screen.
 
 ## Changes since Milestone 3
 
@@ -135,6 +139,7 @@ _To be added after testing._
 - We added the emergency numbers to every card: 998 for an ambulance and 999 for the police, with buttons that call straight away. These are the official UAE numbers: https://u.ae/en/information-and-services/justice-safety-and-the-law/handling-emergencies/important-phone-numbers-
 - We added an 11th check question, "Is there a help desk or a lost-child point?", so families know where to go if a child gets lost. It is also in the "With young kids" shortcut. Older cards and shared links still work and show this question as "Not sure".
 - We added a short note on the Places screen saying Tayseer is in its pilot, and a line under "Check a place" saying it is for volunteers at a place, so visitors don't tap it by mistake.
+- We added a clear first line and a 3-step "How to use Tayseer" guide, after a tester in our second round found the start confusing.
 - We added a short demo video with captions and a "How to try it in 2 minutes" guide.
 - We updated the "How Tayseer works" and privacy text to explain the new features.
 

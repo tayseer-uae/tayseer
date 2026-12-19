@@ -111,6 +111,9 @@ body.dark .sos .btn { color: #ffb3b3; }
 .staff li { font-size: 1.35rem; font-weight: 800; display: flex; gap: .6rem; align-items: flex-start; border-top: 2px solid #000; padding-top: .5rem; }
 .staff .thanks { font-size: 1.15rem; font-weight: 700; }
 .staff + .staff { margin-top: .2rem; }
+.intro { font-size: 1.1rem; font-weight: 700; color: var(--ink); border: 3px solid var(--brand-ink); background: var(--soft); }
+.guide ol { padding-inline-start: 1.5rem; display: flex; flex-direction: column; gap: .35rem; }
+.guide li { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -181,7 +184,7 @@ en: {
   privTitle: 'Your privacy', priv1: 'Tayseer has no accounts and does not collect personal data.', priv2: 'Your needs and saved cards stay on your phone. You can delete your cards at any time.', priv3: 'A place\'s location is only saved when a checker taps "Add this place\'s location" while at the place.', priv4: 'Directions open in Google Maps only when you tap "Get directions". WhatsApp opens only when you tap "Share" or "Send on WhatsApp", and you choose who gets the message.',
   shareCard: 'Share card', match: 'Did this match what you found?', matchY: 'Yes, it matched', matchN: 'No, it was different', saveMine: 'Save to my places',
   sentTitle: 'Card saved', sentSub: 'It is saved on this phone. Share it so others can see it before they go.', viewCard: 'View the card',
-  setTitle: 'Make Tayseer work for you', setFirst: 'Choose what helps you. You can change this any time with the ⚙ button.', setSub: 'Change these any time.',
+  setTitle: 'Make Tayseer work for you', setFirst: 'First, choose what makes the app easier for you. You can change this any time with the ⚙ button.', intro: 'Tayseer helps you find out, before you go, if a place works for your needs.', guideTitle: 'How to use Tayseer', g1: 'Tap "My needs" and pick what matters to you.', g2: 'Open a place to see what fits you.', g3: 'Use "Message the place" or "Show staff" when you need help.', setSub: 'Change these any time.',
   sSize: 'Text size', sz0: 'Normal', sz1: 'Large', sz2: 'Larger', sz3: 'Largest',
   sTheme: 'Light or dark', thAuto: 'Same as my phone', thLight: 'Light', thDark: 'Dark',
   sHc: 'High contrast', sEasy: 'Easy Read', sEasySub: 'Bigger pictures, more space, fewer words.', on: 'On', off: 'Off',
@@ -241,7 +244,7 @@ ar: {
   privTitle: 'خصوصيتك', priv1: 'لا توجد حسابات في تيسير، ولا يجمع أي بيانات شخصية.', priv2: 'احتياجاتك وبطاقاتك المحفوظة تبقى على هاتفك، ويمكنك حذف بطاقاتك في أي وقت.', priv3: 'يُحفظ موقع المكان فقط عندما يضغط المدقق "أضف موقع هذا المكان" وهو في المكان.', priv4: 'تُفتح الاتجاهات في خرائط Google فقط عندما تضغط "اعرف الطريق"، ويُفتح واتساب فقط عندما تضغط "شارك" أو "أرسل عبر واتساب"، وأنت تختار من يستلم الرسالة.',
   shareCard: 'شارك البطاقة', match: 'هل تطابقت مع ما وجدته؟', matchY: 'نعم، تطابقت', matchN: 'لا، كانت مختلفة', saveMine: 'احفظ في أماكني',
   sentTitle: 'تم حفظ البطاقة', sentSub: 'البطاقة محفوظة على هذا الهاتف. شاركها ليراها الآخرون قبل أن يذهبوا.', viewCard: 'اعرض البطاقة',
-  setTitle: 'اجعل تيسير مناسباً لك', setFirst: 'اختر ما يساعدك. يمكنك التغيير في أي وقت من زر ⚙.', setSub: 'يمكنك تغيير هذه الإعدادات في أي وقت.',
+  setTitle: 'اجعل تيسير مناسباً لك', setFirst: 'أولاً، اختر ما يجعل التطبيق أسهل لك. يمكنك التغيير في أي وقت من زر ⚙.', intro: 'يساعدك تيسير على معرفة ما إذا كان المكان مناسباً لاحتياجاتك قبل أن تذهب.', guideTitle: 'كيف تستخدم تيسير', g1: 'اضغط "احتياجاتي" واختر ما يهمك.', g2: 'افتح مكاناً لترى ما يناسبك.', g3: 'استخدم "راسل المكان" أو "أرِ الموظفين" عندما تحتاج إلى مساعدة.', setSub: 'يمكنك تغيير هذه الإعدادات في أي وقت.',
   sSize: 'حجم الخط', sz0: 'عادي', sz1: 'كبير', sz2: 'أكبر', sz3: 'الأكبر',
   sTheme: 'فاتح أو داكن', thAuto: 'مثل هاتفي', thLight: 'فاتح', thDark: 'داكن',
   sHc: 'تباين عالٍ', sEasy: 'قراءة سهلة', sEasySub: 'صور أكبر، ومسافات أوسع، وكلمات أقل.', on: 'تشغيل', off: 'إيقاف',
@@ -349,7 +352,7 @@ const screens = {
       <p id="checkWho" class="hide-easy" style="font-size:.9rem;text-align:end">${t('checkWho')}</p>
       ${myNeeds.length ? `<button class="btn ghost small" type="button" id="openStaff">${t('staffBtn')}</button>` : ''}
       <h2>${t('placesTitle')}</h2>
-      <p>${myNeeds.length ? t('bestFirst') : t('sumNone')}</p>
+      ${myNeeds.length ? `<p>${t('bestFirst')}</p>` : `<div class="setting guide"><p class="lbl">${t('guideTitle')}</p><ol><li>${t('g1')}</li><li>${t('g2')}</li><li>${t('g3')}</li></ol></div>`}
       <label class="sr" for="iSearch">${t('searchLbl')}</label>
       <input class="search" type="search" id="iSearch" placeholder="🔍 ${t('searchPh')}" value="${esc(query)}" autocomplete="off">
       <div class="chips" role="group">${chips}</div>
@@ -388,7 +391,7 @@ const screens = {
   },
   settings() {
     const voice = 'speechSynthesis' in window ? `<div class="setting"><p class="lbl">${ic('🔊')} ${t('sSpeak')}</p><p>${t('sSpeakSub')}</p></div>` : '';
-    return `${firstRun ? '' : back(returnTo)}<h2>${t('setTitle')}</h2><p>${firstRun ? t('setFirst') : t('setSub')}</p>
+    return `${firstRun ? `<p class="setting intro">${t('intro')}</p>` : back(returnTo)}<h2>${t('setTitle')}</h2><p>${firstRun ? t('setFirst') : t('setSub')}</p>
       <div class="setting"><p class="lbl">${t('sLang')}</p>${choiceRow('lang', [['en', 'English'], ['ar', 'العربية']], prefs.lang)}</div>
       <div class="setting"><p class="lbl">${t('sSize')}</p>${choiceRow('size', [[0, t('sz0')], [1, t('sz1')], [2, t('sz2')], [3, t('sz3')]], prefs.size)}</div>
       <div class="setting"><p class="lbl">${t('sEasy')}</p><p>${t('sEasySub')}</p>${choiceRow('easy', [[false, t('off')], [true, t('on')]], prefs.easy)}</div>
