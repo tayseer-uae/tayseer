@@ -28,6 +28,32 @@
       ]
     },
     {
+      "id": "cmxupky1olp1j",
+      "name": "Moreeb dune",
+      "area": "liwa",
+      "type": "otherT",
+      "role": "visitor",
+      "date": "2026-12-19T17:49:17.709Z",
+      "ans": {
+        "steps": "y",
+        "parking": "p",
+        "toilet": "n",
+        "family": "n",
+        "shade": "u",
+        "priority": "n",
+        "calm": "n",
+        "crowd": "p",
+        "quiet": "y",
+        "signs": "y",
+        "help": "u"
+      },
+      "note": "Moreeb dune is an event which is part of the liwa festival. Currently it's on the busier side and will get busier throughout the night. It's quietest during the morning times",
+      "geo": [
+        22.97435,
+        53.79545
+      ]
+    },
+    {
       "id": "sample-1",
       "sample": true,
       "name": "Sample card",
