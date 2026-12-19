@@ -41,6 +41,8 @@ I'm a person of determination myself, and I know that noise, crowds and not know
 
 Tayseer was inspired by the curb cut effect, which is when a design made for people with disabilities ends up helping everyone. At first we only thought about people with physical disabilities. Then we added pregnant women, then families with young kids, and then older adults. Now anyone can use it. Our plan is for young people from Al Dhafra to be the Access Checkers who visit places and keep the cards up to date.
 
+A lot of people think accessibility is expensive, or that it is only for a small group of people. We don't think that is true. Tayseer costs nothing to run, and accessibility is for everyone. For the people who need it most, it means they can go out and live their day normally. For people who, thank God, don't have any illness or disability, it still makes things easier and better, like a parent with a stroller using a ramp. When you design for the people who need it most, everyone benefits.
+
 ## How it works
 
 ### Checking a place (for volunteers)
